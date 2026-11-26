@@ -335,6 +335,23 @@ test.describe('Publisher E2E (built dist)', () => {
       editor.locator('a[href="https://tiptap.dev/docs"]'),
     ).toContainText('Slash Docs');
 
+    // Ctrl+K while slash menu is open dismisses slash menu, rejects backslash URLs, and restores editor focus on Escape
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('/');
+    await expect(slashMenu).toBeVisible();
+    await page.keyboard.press('ControlOrMeta+k');
+    await expect(slashMenu).toBeHidden();
+    await expect(linkDialog).toBeVisible();
+    await linkDialog.getByLabel('URL').fill('\\\\evil.com');
+    await linkDialog.getByRole('button', { name: 'Apply Link' }).click();
+    await expect(linkDialog.getByRole('alert')).toContainText(
+      'Enter a valid http(s), mailto, or relative URL.',
+    );
+    await page.keyboard.press('Escape');
+    await expect(linkDialog).toBeHidden();
+    await expect(slashMenu).toBeHidden();
+    await expect(editor).toBeFocused();
+
     expect(consoleErrors).toEqual([]);
     expect(pageErrors).toEqual([]);
   });

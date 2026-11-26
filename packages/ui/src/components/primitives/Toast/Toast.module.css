@@ -1,0 +1,78 @@
+/* Generated from Figma: Toast */
+
+.toast {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--space-300);
+  padding: 14px var(--space-400);
+  width: 100%;
+  background: var(--background-default-default);
+  border-top: 0.67px solid #d1d5dc;
+  border-right: 0.67px solid #d1d5dc;
+  border-bottom: 0.67px solid #d1d5dc;
+  border-left: 2.67px solid #d1d5dc;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.04);
+}
+
+.container {
+  width: 16px;
+  flex-shrink: 0;
+  height: 18px;
+}
+
+.container2 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.container3 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+}
+
+.notification {
+  font-family: 'SF Pro', sans-serif;
+  font-size: var(--code-size-small);
+  font-weight: var(--weight-semibold);
+  line-height: 19.25px;
+  letter-spacing: -0.15px;
+  color: #101828;
+  white-space: nowrap;
+}
+
+.container4 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-100) 0 0 0;
+  width: 282.67px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.changesHaveBeenApplied {
+  font-family: 'SF Pro', sans-serif;
+  font-size: 13px;
+  font-weight: var(--subheading-font-weight);
+  line-height: 21.13px;
+  letter-spacing: -0.08px;
+  color: #4a5565;
+  white-space: nowrap;
+}
+
+.buttonCloseNotification {
+  flex-shrink: 0;
+}
+
+.toast *,
+.toast *::before,
+.toast *::after {
+  box-sizing: border-box;
+}

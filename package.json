@@ -9,7 +9,8 @@
     "dev:public": "pnpm --filter @paulibaby/public dev",
     "dev:tools": "pnpm --filter @paulibaby/tools dev",
     "dev:publisher": "pnpm --filter @paulibaby/publisher dev",
-    "dev:agent": "pnpm --filter @paulibaby/agent dev"
+    "dev:agent": "pnpm --filter @paulibaby/agent dev",
+    "create:component": "node scripts/create-component.js"
   },
   "devDependencies": {
     "typescript": "^5.8.0",

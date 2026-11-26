@@ -1,10 +1,9 @@
-import { AccordionProps } from './Accordion.types'
+import React, { ReactNode } from 'react';
 
-export function Accordion({}: AccordionProps) {
-  return (
-    <div>
-      {/* Accordion content goes here */}
-    </div>
-  )
+type AccordionProps = { children?: ReactNode };
+
+export function Accordion({ children }: AccordionProps) {
+  return <div>{children}</div>;
 }
+
 export default Accordion;

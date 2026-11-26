@@ -1,0 +1,36 @@
+.card {
+  border: 1px solid #ccc;
+  padding: 16px;
+  border-radius: 8px;
+  background-color: #fff;
+}
+
+.cardTitle {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.cardSubtitle {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 8px;
+}   
+
+.cardImage {
+  width: 100%;
+  height: auto;
+  margin-bottom: 8px;
+}
+
+.cardContent {
+  margin-bottom: 8px;
+}
+
+.cardFooter {
+  margin-top: 8px;
+}
+
+.cardClickable {
+  cursor: pointer;
+}

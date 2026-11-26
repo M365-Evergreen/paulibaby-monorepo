@@ -97,17 +97,17 @@ export function normalizeLinkUrl(raw: string): string | null {
     return null;
   }
 
+  if (trimmed.includes('\\') || decoded.includes('\\')) {
+    return null;
+  }
+
   if (hasDisallowedScheme(trimmed) || hasDisallowedScheme(decoded)) {
     return null;
   }
 
   const lower = trimmed.toLowerCase();
   if (trimmed.startsWith('/')) {
-    if (
-      trimmed.startsWith('//') ||
-      trimmed.includes('\\') ||
-      /\s/.test(trimmed)
-    ) {
+    if (trimmed.startsWith('//') || /\s/.test(trimmed)) {
       return null;
     }
     try {
@@ -183,8 +183,11 @@ export function isValidImageSource(raw: string): boolean {
   if (lower.startsWith('data:image/')) {
     return true;
   }
+  if (trimmed.includes('\\')) {
+    return false;
+  }
   if (trimmed.startsWith('/')) {
-    if (trimmed.startsWith('//') || trimmed.includes('\\')) {
+    if (trimmed.startsWith('//')) {
       return false;
     }
     try {
@@ -237,6 +240,7 @@ export function LinkImageDialog({ mode, onClose }: LinkImageDialogProps) {
     }
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        event.preventDefault();
         onClose();
       }
     };

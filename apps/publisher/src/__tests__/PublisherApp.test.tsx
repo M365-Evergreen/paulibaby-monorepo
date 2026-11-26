@@ -201,10 +201,24 @@ describe('PublisherApp integration', () => {
     expect(normalizeLinkUrl('/docs/getting-started')).toBe(
       '/docs/getting-started',
     );
+    expect(normalizeLinkUrl('#section')).toBe('#section');
     expect(normalizeLinkUrl('/\\evil.com')).toBeNull();
     expect(normalizeLinkUrl('/docs\\path')).toBeNull();
+    expect(normalizeLinkUrl('\\\\evil.com')).toBeNull();
+    expect(normalizeLinkUrl('\\evil.com')).toBeNull();
+    expect(normalizeLinkUrl('https://\\evil.com')).toBeNull();
+    expect(normalizeLinkUrl('https://evil.com\\foo')).toBeNull();
     expect(isValidImageSource('/\\evil.com')).toBe(false);
+    expect(isValidImageSource('\\\\evil.com')).toBe(false);
+    expect(isValidImageSource('\\evil.com')).toBe(false);
+    expect(isValidImageSource('https://\\evil.com')).toBe(false);
+    expect(isValidImageSource('https://evil.com\\foo.png')).toBe(false);
     expect(isValidImageSource('/docs/banner.png')).toBe(true);
+    expect(
+      isValidImageSource(
+        'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
+      ),
+    ).toBe(true);
 
     const user = setupUser();
     const storage = createMemoryStorage();
@@ -433,5 +447,72 @@ describe('PublisherApp integration', () => {
     const img = document.querySelector('.tiptap img');
     expect(img).toHaveAttribute('src', 'https://example.com/slash.png');
     expect(img).toHaveAttribute('alt', 'Slash Image');
+  });
+
+  it('dismisses active slash command menu when opening dialogs via Ctrl+K or buttons and restores editor focus on close', async () => {
+    const user = setupUser();
+    const storage = createMemoryStorage();
+    render(<PublisherApp storage={storage} saveDebounceMs={0} />);
+
+    await user.click(screen.getByRole('button', { name: 'New blank document' }));
+    const tiptap = document.querySelector('.tiptap') as HTMLElement;
+    await user.click(tiptap);
+
+    // Open slash menu, then press Ctrl+K -> slash menu unmounts and Link dialog opens
+    await user.keyboard('/');
+    await screen.findByRole('listbox', { name: 'Slash commands' });
+    await user.keyboard('{Control>}k{/Control}');
+
+    await waitFor(() => {
+      expect(
+        screen.queryByRole('listbox', { name: 'Slash commands' }),
+      ).not.toBeInTheDocument();
+    });
+    const linkDialog = await screen.findByRole('dialog');
+    expect(linkDialog).toHaveTextContent('Insert / Edit Link');
+
+    // Escape closes dialog without reopening slash menu and restores focus to editor
+    await user.keyboard('{Escape}');
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+    expect(
+      screen.queryByRole('listbox', { name: 'Slash commands' }),
+    ).not.toBeInTheDocument();
+    expect(tiptap).toHaveFocus();
+
+    // Open slash menu, click Insert image toolbar button -> slash menu unmounts
+    await user.keyboard(' /');
+    await screen.findByRole('listbox', { name: 'Slash commands' });
+    await user.click(screen.getByRole('button', { name: 'Insert image' }));
+    await waitFor(() => {
+      expect(
+        screen.queryByRole('listbox', { name: 'Slash commands' }),
+      ).not.toBeInTheDocument();
+    });
+    expect(await screen.findByRole('dialog')).toHaveTextContent('Insert Image');
+
+    await user.click(screen.getByRole('button', { name: 'Cancel' }));
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+    expect(tiptap).toHaveFocus();
+
+    // Open slash menu, click Export button -> slash menu unmounts
+    await user.keyboard(' /');
+    await screen.findByRole('listbox', { name: 'Slash commands' });
+    await user.click(screen.getByRole('button', { name: 'Export' }));
+    await waitFor(() => {
+      expect(
+        screen.queryByRole('listbox', { name: 'Slash commands' }),
+      ).not.toBeInTheDocument();
+    });
+    expect(await screen.findByRole('dialog')).toHaveTextContent('Export Content');
+
+    await user.keyboard('{Escape}');
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+    expect(tiptap).toHaveFocus();
   });
 });

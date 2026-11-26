@@ -1,5 +1,6 @@
 {
   "name": "@paulibaby/tsconfig",
+  "jsx": "react-jsx",
   "version": "0.0.0",
   "private": true
 }

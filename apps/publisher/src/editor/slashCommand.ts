@@ -3,6 +3,7 @@ import { Extension, type Editor, type Range } from '@tiptap/core';
 import { PluginKey } from '@tiptap/pm/state';
 import { ReactRenderer } from '@tiptap/react';
 import Suggestion, {
+  exitSuggestion,
   type SuggestionOptions,
   type SuggestionProps,
 } from '@tiptap/suggestion';
@@ -381,6 +382,18 @@ export const SlashCommand = Extension.create<SlashCommandOptions>({
     ];
   },
 });
+
+export function dismissSlashCommand(editor: Editor | null | undefined): void {
+  if (!editor || editor.isDestroyed) {
+    return;
+  }
+  const pluginState = SlashCommandPluginKey.getState(editor.state) as
+    | { active?: boolean }
+    | undefined;
+  if (pluginState?.active) {
+    exitSuggestion(editor.view, SlashCommandPluginKey);
+  }
+}
 
 export function createSlashCommandExtension(
   options: CreateSlashCommandItemsOptions = {},

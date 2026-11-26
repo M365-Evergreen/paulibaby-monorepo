@@ -7,6 +7,7 @@ import {
   EMPTY_PUBLISHER_DOC,
 } from '../editor/defaults';
 import { createPublisherExtensions } from '../editor/extensions';
+import { dismissSlashCommand } from '../editor/slashCommand';
 import {
   loadPublisherState,
   savePublisherState,
@@ -131,6 +132,35 @@ export function PublisherApp({
     };
   }, [clearPendingSaveTimer]);
 
+  const openLinkDialog = useCallback(() => {
+    dismissSlashCommand(editor);
+    setDialogMode('link');
+  }, [editor]);
+
+  const openImageDialog = useCallback(() => {
+    dismissSlashCommand(editor);
+    setDialogMode('image');
+  }, [editor]);
+
+  const openExportDialog = useCallback(() => {
+    dismissSlashCommand(editor);
+    setExportOpen(true);
+  }, [editor]);
+
+  const closeLinkImageDialog = useCallback(() => {
+    setDialogMode(null);
+    if (editor && !editor.isDestroyed && editor.isEditable) {
+      editor.commands.focus();
+    }
+  }, [editor]);
+
+  const closeExportDialog = useCallback(() => {
+    setExportOpen(false);
+    if (editor && !editor.isDestroyed && editor.isEditable) {
+      editor.commands.focus();
+    }
+  }, [editor]);
+
   useEffect(() => {
     if (!editor) {
       return;
@@ -141,12 +171,12 @@ export function PublisherApp({
           return;
         }
         event.preventDefault();
-        setDialogMode('link');
+        openLinkDialog();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [editor]);
+  }, [editor, openLinkDialog]);
 
   if (!editor) {
     return null;
@@ -229,11 +259,11 @@ export function PublisherApp({
             onToggleEditable={handleToggleEditable}
             onNewBlank={handleNewBlank}
             onResetSample={handleResetSample}
-            onOpenExport={() => setExportOpen(true)}
+            onOpenExport={openExportDialog}
           />
           <EditorToolbar
-            onOpenLinkDialog={() => setDialogMode('link')}
-            onOpenImageDialog={() => setDialogMode('image')}
+            onOpenLinkDialog={openLinkDialog}
+            onOpenImageDialog={openImageDialog}
           />
           <TableControls />
         </div>
@@ -251,19 +281,19 @@ export function PublisherApp({
         </main>
 
         <EditorMenus
-          onOpenLinkDialog={() => setDialogMode('link')}
-          onOpenImageDialog={() => setDialogMode('image')}
+          onOpenLinkDialog={openLinkDialog}
+          onOpenImageDialog={openImageDialog}
         />
 
         <LinkImageDialog
           mode={dialogMode}
-          onClose={() => setDialogMode(null)}
+          onClose={closeLinkImageDialog}
         />
 
         <ExportDialog
           open={exportOpen}
           title={title}
-          onClose={() => setExportOpen(false)}
+          onClose={closeExportDialog}
         />
 
         <StatusBar

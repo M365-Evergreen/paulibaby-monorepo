@@ -28,6 +28,7 @@ export function ExportDialog({ open, title, onClose }: ExportDialogProps) {
     setCopied(false);
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        event.preventDefault();
         onClose();
       }
     };
