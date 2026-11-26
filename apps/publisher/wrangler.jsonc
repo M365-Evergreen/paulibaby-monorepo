@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+
+  // Must match the existing Worker service name exactly. If it does not,
+  // Workers Builds creates a second Worker instead of updating this one.
+  "name": "paulibaby-publisher",
+
+  // Local entry point. Wrangler bundles it, so the filename is yours to choose.
+  "main": "src/index.js",
+
+  // Matches the value currently set on the deployed service.
+  "compatibility_date": "2026-11-26",
+
+  // Intentionally empty: no KV, D1, R2, AI, Durable Objects, Queues, or secrets.
+  // This Worker is a stateless WYSIWYG playground — it stores nothing and calls no APIs.
+
+  // Not currently enabled on the deployed service; recommended so you get logs
+  // and invocation traces in the dashboard. Free on the Workers Free plan.
+  "observability": {
+    "enabled": true
+  }
+}
