@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { ToolPanel, OutputActions } from "../components/ToolPanel";
-import { useToolOperation } from "../useToolOperation";
+import { ToolPanel, OutputActions } from "./ToolPanel";
+import { useToolOperation } from "./useToolOperation";
 import { htmlToMarkdown } from "./HtmlToMarkdown.logic";
 import type { MarkdownOptions } from "./HtmlToMarkdown.logic";
 

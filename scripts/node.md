@@ -1,1 +1,3 @@
-`pnpm run create:component Toast` or `node scripts/create-component.js Toast`
+`pnpm run create:component` **Navbar**
+
+ `TabsList`or `node scripts/create-component.js TabsList`
