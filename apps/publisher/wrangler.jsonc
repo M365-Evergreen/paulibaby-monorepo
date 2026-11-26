@@ -18,5 +18,6 @@
   // and invocation traces in the dashboard. Free on the Workers Free plan.
   "observability": {
     "enabled": true
-  }
+  },
+  "previews": {}
 }
