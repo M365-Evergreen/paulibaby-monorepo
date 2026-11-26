@@ -1,0 +1,14 @@
+{
+  "name": "@paulibaby/e2e",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "cmd /c pnpm exec tsc -p tsconfig.json",
+    "test:tier1": "node run-e2e.mjs --tier=1",
+    "test:tier2": "node run-e2e.mjs --tier=2",
+    "test:tier3": "node run-e2e.mjs --tier=3",
+    "test:tier4": "node run-e2e.mjs --tier=4",
+    "test": "node run-e2e.mjs"
+  }
+}

@@ -1,4 +1,4 @@
-@import '../../packages/styles/tokens.css';
+@import '@paulibaby/ui/styles/tokens.css';
 
 body {
   margin: 0;

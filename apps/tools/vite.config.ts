@@ -6,7 +6,7 @@ export default defineConfig({
   build: {
     target: 'es2022',
     outDir: 'dist',
-    rollupOptions: { input: 'src/main.tsx' },
+    emptyOutDir: true,
     minify: false,
   },
 });

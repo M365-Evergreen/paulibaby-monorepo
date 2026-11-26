@@ -1,17 +1,18 @@
 import { useState, useCallback } from "react";
+import type { ExecutionStats } from "./types";
 
 export interface ToolOperation<T> {
   result: T | null;
   busy: boolean;
   error: string | null;
-  stats?: any;
+  stats?: ExecutionStats | null;
   clear: () => void;
   run: (fn: () => Promise<T> | T, size: number, sizeFn: (value: T) => number) => void;
   fail: (msg: string) => void;
 }
 
 /** Minimal hook used by the demo tools. It tracks a single async operation. */
-export function useToolOperation<T = any>(): ToolOperation<T> {
+export function useToolOperation<T = unknown>(): ToolOperation<T> {
   const [result, setResult] = useState<T | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -34,16 +35,16 @@ export function useToolOperation<T = any>(): ToolOperation<T> {
               setResult(v);
               setBusy(false);
             })
-            .catch((e) => {
-              setError(e?.message ?? String(e));
+            .catch((e: unknown) => {
+              setError(e instanceof Error ? e.message : String(e));
               setBusy(false);
             });
         } else {
           setResult(maybePromise);
           setBusy(false);
         }
-      } catch (e: any) {
-        setError(e?.message ?? String(e));
+      } catch (e: unknown) {
+        setError(e instanceof Error ? e.message : String(e));
         setBusy(false);
       }
     },

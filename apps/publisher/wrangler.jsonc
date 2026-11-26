@@ -6,10 +6,10 @@
   "name": "paulibaby-publisher",
 
   // Local entry point. Wrangler bundles it, so the filename is yours to choose.
-  "main": "src/index.js",
+  "main": "src/worker/index.js",
 
   // Matches the value currently set on the deployed service.
-  "compatibility_date": "2026-11-26",
+  "compatibility_date": "2026-11-23",
 
   // Intentionally empty: no KV, D1, R2, AI, Durable Objects, Queues, or secrets.
   // This Worker is a stateless WYSIWYG playground — it stores nothing and calls no APIs.
