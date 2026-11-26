@@ -1,5 +1,5 @@
 {
-	"name": "ai-search-agent",
+	"name": "@paulibaby/agent",
 	"version": "0.0.0",
 	"private": true,
 	"scripts": {
