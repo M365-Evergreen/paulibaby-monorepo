@@ -8,7 +8,7 @@ if (!name) {
   process.exit(1);
 }
 
-const componentDir = path.resolve(__dirname, '..', 'packages', 'ui', 'src', 'components', name);
+const componentDir = path.resolve(__dirname, '..', 'packages', 'ui', 'src', 'components', 'primitives', name);
 fs.mkdirSync(componentDir, { recursive: true });
 
 // Create component TSX file

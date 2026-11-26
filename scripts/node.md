@@ -1,0 +1,1 @@
+`pnpm run create:component Toast` or `node scripts/create-component.js Toast`
