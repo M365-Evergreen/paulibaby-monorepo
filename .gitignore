@@ -5,7 +5,6 @@
 **/.cache
 **/coverage
 **/build
-**/.env
 **/.env.local
 **/.env.development
 **/.env.test
