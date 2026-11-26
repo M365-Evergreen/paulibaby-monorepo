@@ -1,0 +1,111 @@
+.navigation {
+  width: 100%;
+  color: var(--tree-nav-colour, #242424);
+  font-family: inherit;
+}
+
+.tree,
+.group {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.tree {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.group {
+  margin-left: 16px;
+  padding-left: 12px;
+  border-left: 1px solid var(--tree-nav-border-colour, #e0e0e0);
+}
+
+.treeItem {
+  padding: 0;
+  margin: 0;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  border-radius: 4px;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.item:hover {
+  background-color: var(--tree-nav-hover-background, #f5f5f5);
+}
+
+.active {
+  color: var(--tree-nav-active-colour, #0f6cbd);
+  background-color: var(--tree-nav-active-background, #ebf3fc);
+}
+
+.expandButton,
+.expandPlaceholder {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+}
+
+.expandButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+}
+
+.expandButton:hover {
+  background-color: rgb(0 0 0 / 6%);
+}
+
+.expandButton:focus-visible,
+.link:focus-visible,
+.labelButton:focus-visible {
+  outline: 2px solid var(--tree-nav-focus-colour, #0f6cbd);
+  outline-offset: -2px;
+}
+
+.chevron {
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentcolor;
+  border-bottom: 1.5px solid currentcolor;
+  transform: rotate(-45deg);
+  transition: transform 120ms ease;
+}
+
+.chevronExpanded {
+  transform: rotate(45deg);
+}
+
+.link,
+.labelButton {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px 8px 4px;
+  overflow: hidden;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.labelButton {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}

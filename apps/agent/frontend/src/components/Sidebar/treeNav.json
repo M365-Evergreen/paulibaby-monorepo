@@ -1,0 +1,20 @@
+{
+    "items": [
+        {
+            "id": "1",
+            "label": "Item 1",
+            "hidden": false,
+            "icon": "icon-1",
+            "href": "/item-1",
+            "children": []
+        },
+        {
+            "id": "2",
+            "label": "Item 2",
+            "hidden": false,
+            "icon": "icon-2",
+            "href": "/item-2",
+            "children": []
+        }
+    ]
+}

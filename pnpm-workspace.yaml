@@ -4,6 +4,7 @@ peerDependencyRules:
   - "@eslint/*"
 packages:
   - "apps/*"
+  - "apps/agent/*"
   - "packages/*"
 catalog:
   "@cloudflare/workers-types": "4.20260702.1"

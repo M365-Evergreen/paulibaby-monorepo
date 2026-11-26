@@ -1,0 +1,8 @@
+@import '../../packages/styles/tokens.css';
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  background-color: var(--color-background);
+  color: var(--color-text);
+}

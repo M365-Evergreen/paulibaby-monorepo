@@ -1,3 +1,13 @@
-{ "name": "packages-root",
+{
+  "name": "packages-root",
   "private": true,
-  "version": "0.0.0"}
+  "version": "0.0.0",
+  "exports": {
+    "./ui": "./ui/src/components/index.ts",
+    "./ui/*": "./ui/src/*",
+    "./navigation": "./Navigation/treeNav.json",
+    "./navigation/*": "./Navigation/*",
+    "./tsconfig": "./tsconfig/base.json",
+    "./tsconfig/*": "./tsconfig/*"
+  }
+}

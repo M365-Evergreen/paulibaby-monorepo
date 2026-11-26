@@ -1,0 +1,36 @@
+{
+  "name": "cf-ai-paulibaby",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-01-28",
+  "compatibility_flags": ["nodejs_compat"],
+  "ai": {
+    "binding": "AI"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "CfAiPaulibaby",
+        "class_name": "CfAiPaulibaby"
+      }
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_id": "e33c33ce-55ad-49b4-8d89-02e1718d1d03",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "R2",
+      "bucket_name": "paulibaby-agent"
+    }
+  ],
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["CfAiPaulibaby"]
+    }
+  ]
+}

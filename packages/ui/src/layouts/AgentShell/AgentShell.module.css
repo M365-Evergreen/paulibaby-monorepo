@@ -1,0 +1,4 @@
+.agentShell {
+    display: flex;
+    flex-direction: row;
+}
