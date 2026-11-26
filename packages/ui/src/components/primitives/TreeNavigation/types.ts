@@ -10,6 +10,9 @@ export interface TreeNavigationItem {
   /** Optional URL or application route. */
   href?: string;
 
+  /** Optional icon identifier rendered or mapped by the consuming site. */
+  icon?: string;
+
   /** Child navigation items. */
   children?: TreeNavigationItem[];
 
@@ -24,6 +27,10 @@ export interface TreeNavigationItem {
 
   /** Arbitrary data available to the consuming application. */
   metadata?: Record<string, unknown>;
+}
+
+export interface TreeNavigationConfig {
+  items: TreeNavigationItem[];
 }
 
 export interface TreeNavigationProps {

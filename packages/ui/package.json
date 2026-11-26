@@ -2,6 +2,13 @@
   "name": "@paulibaby/ui",
   "version": "1.0.0",
   "private": true,
+  "main": "./src/components/index.ts",
+  "exports": {
+    ".": "./src/components/index.ts",
+    "./components": "./src/components/index.ts",
+    "./TreeNavigation": "./src/components/primitives/TreeNavigation/index.ts",
+    "./*": "./src/*"
+  },
   "dependencies": {
     "vite": "4.4.9",
     "react": "^19.3.0",

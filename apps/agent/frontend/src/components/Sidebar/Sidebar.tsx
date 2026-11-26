@@ -1,27 +1,31 @@
-import { useEffect, useState } from 'react'
-import { NavLink, useLocation, useNavigate } from 'react-router-dom'
-import {TreeNavigation} from '@paulibaby/ui/src/components';
+import type { FC } from 'react';
+import { TreeNavigation, type TreeNavigationConfig } from '@paulibaby/ui';
+
 import styles from './Sidebar.module.css';
-import items from './treeNav.json';
-import { SidebarItem } from './types';
-import { Button } from '@paulibaby/ui/src/components';
+import defaultTreeNav from './treeNav.json';
+import type { SidebarProps } from './types';
 
+const defaultConfig: TreeNavigationConfig = defaultTreeNav;
 
+export const Sidebar: FC<SidebarProps> = ({
+  items = defaultConfig.items,
+  activeItemId,
+  ariaLabel = 'Agent navigation',
+  onNavigate,
+  className,
+}) => {
+  const rootClassName = [styles.sidebar, className].filter(Boolean).join(' ');
 
-const buttonLabel = "Click me";
-type SidebarProps = {
-  items: SidebarItem[];
-};
-function Sidebar({ items }: SidebarProps) {
   return (
-    <div className={styles.sidebar}>
-      <div className={styles.sidebarHeader}>
+    <aside className={rootClassName}>
       <TreeNavigation
-      items={items} />
-      </div>
-    </div>
+        items={items}
+        activeItemId={activeItemId}
+        ariaLabel={ariaLabel}
+        onNavigate={onNavigate}
+      />
+    </aside>
   );
-}
+};
 
-    
 export default Sidebar;

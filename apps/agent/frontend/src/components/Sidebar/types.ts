@@ -1,8 +1,14 @@
-import {Button} from '@paulibaby/ui/src/components';
-import { TreeNavigationItem } from '@paulibaby/ui/src/components/primitives/TreeNavigation/types';
+import type {
+  TreeNavigationConfig,
+  TreeNavigationItem,
+  TreeNavigationItemId,
+  TreeNavigationProps,
+} from '@paulibaby/ui';
 
-
-export interface SidebarProps {
-  items: SidebarItem[];
+export interface SidebarProps
+  extends Omit<TreeNavigationProps, 'items'> {
+  /** Site-specific navigation items. Defaults to this app's treeNav.json. */
+  items?: TreeNavigationItem[];
 }
-export type SidebarItem = TreeNavigationItem;
+
+export type { TreeNavigationConfig, TreeNavigationItem, TreeNavigationItemId };
