@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "skills": {
+    "rich-text-editor-expert": {
+      "source": "roedyrustam/vibes-plug",
+      "commit": "a4db5c9875387182e0a558dfb55003e8066c5b97",
+      "sourceType": "github",
+      "skillPath": "skills/rich-text-editor-expert/SKILL.md",
+      "computedHash": "e56da0c898e9ba64e5a376caa9d427d1a3dff8016b52852b041f9c8752924b36"
+    },
+    "tiptap": {
+      "source": "ueberdosis/tiptap",
+      "commit": "643792f65e8ea5506fc2591cfd140fc3aec6d29b",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/tiptap/SKILL.md",
+      "computedHash": "75e80435dd1ff884dc0c7d20f06d593da95b10f836638631e7dc77b926905da3"
+    }
+  }
+}

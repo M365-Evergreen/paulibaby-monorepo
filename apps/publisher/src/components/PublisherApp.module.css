@@ -1,0 +1,88 @@
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-canvas);
+}
+
+.stickyChrome {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: var(--color-bg-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.workspace {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  transition: background-color 150ms ease, padding 150ms ease;
+}
+
+.workspaceDocument {
+  background-color: var(--color-bg-canvas);
+  padding: 2rem 1.25rem 4rem;
+}
+
+.workspaceWeb {
+  background-color: var(--color-bg-sidebar);
+  padding: 1.5rem 1rem 3rem;
+}
+
+.surface {
+  width: 100%;
+  background-color: var(--color-bg-primary);
+  transition: max-width 180ms ease, padding 180ms ease, box-shadow 180ms ease;
+}
+
+.surfaceDocument {
+  max-width: var(--doc-page-width);
+  min-height: 60rem;
+  padding: 3.5rem 4rem;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sheet);
+  border-radius: 2px;
+}
+
+.surfaceWebDesktop {
+  max-width: var(--container-max-width);
+  min-height: 36rem;
+  padding: 2rem 2.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+.surfaceWebTablet {
+  max-width: 768px;
+  min-height: 36rem;
+  padding: 1.75rem 2rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.surfaceWebMobile {
+  max-width: 390px;
+  min-height: 36rem;
+  padding: 1.25rem 1rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 640px) {
+  .workspaceDocument,
+  .workspaceWeb {
+    padding: 0.75rem 0.5rem 2rem;
+  }
+
+  .surfaceDocument,
+  .surfaceWebDesktop,
+  .surfaceWebTablet {
+    padding: 1.5rem 1.15rem;
+  }
+}

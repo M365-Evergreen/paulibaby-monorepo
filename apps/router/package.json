@@ -1,0 +1,12 @@
+{
+  "name": "@paulibaby/router",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "build": "wrangler publish --dry-run",
+    "deploy": "wrangler publish"
+  },
+  "devDependencies": {}
+}

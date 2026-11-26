@@ -1,0 +1,70 @@
+/* Generated from Figma: Search */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 16px;
+  width: 375px;
+  border: 1px solid #cfd3d4;
+  border-radius: 8px;
+}
+
+.inputContent {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  align-self: stretch;
+  height: 29px;
+  flex-shrink: 0;
+}
+
+.iconlyLightSearch {
+  width: 24px;
+  flex-shrink: 0;
+  height: 24px;
+}
+
+.inputContent2 {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex: 1 1 0;
+  min-width: 0;
+  align-self: stretch;
+}
+
+.search {
+  align-self: stretch;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #abafb1;
+}
+
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+
+/* State: State = Focus */
+
+.root:focus-visible {
+  height: 45px;
+  border: 1px solid #5e6366;
+}
+
+.root:focus-visible .inputContent {
+  flex: 1 1 0;
+  min-height: 0;
+  height: revert;
+  flex-shrink: revert;
+}
+
+.root:focus-visible .search {
+  display: none;
+}

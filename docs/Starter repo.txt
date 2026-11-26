@@ -1,0 +1,989 @@
+﻿Repository Structure
+Plaintext
+
+paulibaby-monorepo/
+├── pnpm-workspace.yaml
+├── package.json
+├── packages/
+│   ├── tsconfig/
+│   │   ├── package.json
+│   │   ├── base.json
+│   │   ├── react.json
+│   │   └── worker.json
+│   └── ui/
+│       ├── package.json
+│       ├── tsconfig.json
+│       └── src/
+│           ├── tokens.css
+│           ├── AppShell.module.css
+│           ├── AppShell.tsx
+│           └── index.ts
+└── apps/
+    ├── router/
+    │   ├── package.json
+    │   ├── tsconfig.json
+    │   ├── wrangler.jsonc
+    │   └── src/
+    │       └── index.ts
+    ├── public/
+    │   ├── package.json
+    │   ├── tsconfig.json
+    │   ├── vite.config.ts
+    │   ├── wrangler.jsonc
+    │   ├── index.html
+    │   └── src/
+    │       └── main.tsx
+    ├── tools/
+    │   ├── package.json
+    │   ├── tsconfig.json
+    │   ├── vite.config.ts
+    │   ├── wrangler.jsonc
+    │   ├── index.html
+    │   └── src/
+    │       └── main.tsx
+    ├── publisher/
+    │   ├── package.json
+    │   ├── tsconfig.json
+    │   ├── vite.config.ts
+    │   ├── wrangler.jsonc
+    │   ├── index.html
+    │   └── src/
+    │       └── main.tsx
+    └── agent/
+        ├── package.json
+        ├── tsconfig.json
+        ├── vite.config.ts
+        ├── wrangler.jsonc
+        ├── index.html
+        ├── container/
+        │   ├── Dockerfile
+        │   └── server.mjs
+        └── src/
+            ├── worker/
+            │   └── index.ts
+            └── ui/
+                └── main.tsx
+
+
+Root Workspace Files
+pnpm-workspace.yaml
+
+
+YAML
+
+packages:
+  - "apps/*"
+  - "packages/*"
+
+
+package.json
+
+
+JSON
+
+{
+  "name": "paulibaby-monorepo",
+  "private": true,
+  "packageManager": "pnpm@10.0.0",
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "dev:router": "pnpm --filter @paulibaby/router dev",
+    "dev:public": "pnpm --filter @paulibaby/public dev",
+    "dev:tools": "pnpm --filter @paulibaby/tools dev",
+    "dev:publisher": "pnpm --filter @paulibaby/publisher dev",
+    "dev:agent": "pnpm --filter @paulibaby/agent dev"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260601.0",
+    "typescript": "^5.8.0",
+    "wrangler": "^4.0.0"
+  }
+}
+
+
+Shared Packages (packages/)
+1. packages/tsconfig
+packages/tsconfig/package.json
+
+
+JSON
+
+{
+  "name": "@paulibaby/tsconfig",
+  "version": "0.0.0",
+  "private": true
+}
+
+
+packages/tsconfig/base.json
+
+
+JSON
+
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "noEmit": true
+  }
+}
+
+
+packages/tsconfig/react.json
+
+
+JSON
+
+{
+  "extends": "./base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx"
+  }
+}
+
+
+packages/tsconfig/worker.json
+
+
+JSON
+
+{
+  "extends": "./base.json",
+  "compilerOptions": {
+    "lib": ["ES2023"],
+    "types": ["@cloudflare/workers-types"]
+  }
+}
+
+
+2. packages/ui (Pure CSS Modules & Custom Properties)
+packages/ui/package.json
+
+
+JSON
+
+{
+  "name": "@paulibaby/ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./src/tokens.css"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@paulibaby/tsconfig": "workspace:*",
+    "@types/react": "^19.0.0"
+  }
+}
+
+
+packages/ui/tsconfig.json
+
+
+JSON
+
+{
+  "extends": "@paulibaby/tsconfig/react.json",
+  "include": ["src"]
+}
+
+
+packages/ui/src/tokens.css
+
+
+CSS
+
+:root {
+  --bg: #ffffff;
+  --fg: #111111;
+  --muted: #666666;
+  --border: #e5e5e5;
+  --accent: #0055ff;
+  --font-sans: system-ui, -apple-system, sans-serif;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+}
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+
+packages/ui/src/AppShell.module.css
+
+
+CSS
+
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid var(--border);
+}
+
+
+.brand {
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--fg);
+}
+
+
+.links {
+  display: flex;
+  gap: var(--space-md);
+}
+
+
+.link {
+  text-decoration: none;
+  color: var(--muted);
+}
+
+
+.link:hover {
+  color: var(--fg);
+}
+
+
+.main {
+  flex: 1;
+  padding: var(--space-lg);
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+
+packages/ui/src/AppShell.tsx
+
+
+TypeScript
+
+import type { ReactNode } from "react";
+import styles from "./AppShell.module.css";
+
+
+export function AppShell({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className={styles.shell}>
+      <header className={styles.nav}>
+        <a href="/" className={styles.brand}>paulibaby</a>
+        <nav className={styles.links}>
+          <a href="/" className={styles.link}>Home</a>
+          <a href="/tools" className={styles.link}>Tools</a>
+          <a href="/publish" className={styles.link}>Publish</a>
+          <a href="/agent" className={styles.link}>Agent</a>
+        </nav>
+      </header>
+      <main className={styles.main}>
+        <h1>{title}</h1>
+        {children}
+      </main>
+    </div>
+  );
+}
+
+
+packages/ui/src/index.ts
+
+
+TypeScript
+
+export { AppShell } from "./AppShell";
+
+
+Apps (apps/)
+1. apps/router (Entry Worker with Service Bindings)
+apps/router/package.json
+
+
+JSON
+
+{
+  "name": "@paulibaby/router",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@paulibaby/tsconfig": "workspace:*"
+  }
+}
+
+
+apps/router/tsconfig.json
+
+
+JSON
+
+{
+  "extends": "@paulibaby/tsconfig/worker.json",
+  "include": ["src"]
+}
+
+
+apps/router/wrangler.jsonc
+
+
+Code snippet
+
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "paulibaby-router",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-11",
+  "routes": [
+    { "pattern": "paulibaby.com/*", "zone_name": "paulibaby.com" }
+  ],
+  "services": [
+    { "binding": "PUBLIC", "service": "paulibaby-public" },
+    { "binding": "TOOLS", "service": "paulibaby-tools" },
+    { "binding": "PUBLISHER", "service": "paulibaby-publisher" },
+    { "binding": "AGENT", "service": "paulibaby-agent" }
+  ]
+}
+
+
+apps/router/src/index.ts
+
+
+TypeScript
+
+interface Env {
+  PUBLIC: Fetcher;
+  TOOLS: Fetcher;
+  PUBLISHER: Fetcher;
+  AGENT: Fetcher;
+}
+
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url);
+    const { pathname } = url;
+
+
+    if (pathname === "/tools" || pathname.startsWith("/tools/")) {
+      return env.TOOLS.fetch(request);
+    }
+    if (pathname === "/publish" || pathname.startsWith("/publish/")) {
+      return env.PUBLISHER.fetch(request);
+    }
+    if (pathname === "/agent" || pathname.startsWith("/agent/")) {
+      return env.AGENT.fetch(request);
+    }
+
+
+    return env.PUBLIC.fetch(request);
+  }
+};
+
+
+2. apps/public ([paulibaby.com/](https://paulibaby.com/))
+apps/public/package.json
+
+
+JSON
+
+{
+  "name": "@paulibaby/public",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "deploy": "vite build && wrangler deploy",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@paulibaby/ui": "workspace:*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@paulibaby/tsconfig": "workspace:*",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.0"
+  }
+}
+
+
+apps/public/tsconfig.json
+
+
+JSON
+
+{
+  "extends": "@paulibaby/tsconfig/react.json",
+  "include": ["src", "vite.config.ts"]
+}
+
+
+apps/public/vite.config.ts
+
+
+TypeScript
+
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+
+
+export default defineConfig({
+  plugins: [react()],
+  base: "/"
+});
+
+
+apps/public/wrangler.jsonc
+
+
+Code snippet
+
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "paulibaby-public",
+  "compatibility_date": "2026-06-11",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
+
+
+apps/public/index.html
+
+
+HTML
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>paulibaby</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
+
+apps/public/src/main.tsx
+
+
+TypeScript
+
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "@paulibaby/ui/tokens.css";
+import { AppShell } from "@paulibaby/ui";
+
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <AppShell title="Public Home">
+      <p>Minimal React + Vite + CSS Modules app at /</p>
+    </AppShell>
+  </StrictMode>
+);
+
+
+3. apps/tools ([paulibaby.com/tools](https://paulibaby.com/tools))
+apps/tools/package.json
+
+
+JSON
+
+{
+  "name": "@paulibaby/tools",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "deploy": "vite build && wrangler deploy",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@paulibaby/ui": "workspace:*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@paulibaby/tsconfig": "workspace:*",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.0"
+  }
+}
+
+
+apps/tools/tsconfig.json
+
+
+JSON
+
+{
+  "extends": "@paulibaby/tsconfig/react.json",
+  "include": ["src", "vite.config.ts"]
+}
+
+
+apps/tools/vite.config.ts
+
+
+TypeScript
+
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+
+
+export default defineConfig({
+  plugins: [react()],
+  base: "/tools/"
+});
+
+
+apps/tools/wrangler.jsonc
+
+
+Code snippet
+
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "paulibaby-tools",
+  "compatibility_date": "2026-06-11",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
+
+
+apps/tools/index.html
+
+
+HTML
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>paulibaby — Tools</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
+
+apps/tools/src/main.tsx
+
+
+TypeScript
+
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "@paulibaby/ui/tokens.css";
+import { AppShell } from "@paulibaby/ui";
+
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <AppShell title="Tools">
+      <p>Browser utilities mounted at /tools</p>
+    </AppShell>
+  </StrictMode>
+);
+
+
+4. apps/publisher ([paulibaby.com/publish](https://paulibaby.com/publish))
+apps/publisher/package.json
+
+
+JSON
+
+{
+  "name": "@paulibaby/publisher",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "deploy": "vite build && wrangler deploy",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@paulibaby/ui": "workspace:*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@paulibaby/tsconfig": "workspace:*",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.0"
+  }
+}
+
+
+apps/publisher/tsconfig.json
+
+
+JSON
+
+{
+  "extends": "@paulibaby/tsconfig/react.json",
+  "include": ["src", "vite.config.ts"]
+}
+
+
+apps/publisher/vite.config.ts
+
+
+TypeScript
+
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+
+
+export default defineConfig({
+  plugins: [react()],
+  base: "/publish/"
+});
+
+
+apps/publisher/wrangler.jsonc
+
+
+Code snippet
+
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "paulibaby-publisher",
+  "compatibility_date": "2026-06-11",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
+
+
+apps/publisher/index.html
+
+
+HTML
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>paulibaby — Publisher</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
+
+apps/publisher/src/main.tsx
+
+
+TypeScript
+
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "@paulibaby/ui/tokens.css";
+import { AppShell } from "@paulibaby/ui";
+
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <AppShell title="Publisher">
+      <p>Publishing workspace mounted at /publish</p>
+    </AppShell>
+  </StrictMode>
+);
+
+
+5. apps/agent (Worker + Durable Object Container + UI at [paulibaby.com/agent](https://paulibaby.com/agent))
+apps/agent/package.json
+
+
+JSON
+
+{
+  "name": "@paulibaby/agent",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite build && wrangler dev",
+    "build": "vite build",
+    "deploy": "vite build && wrangler deploy",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@paulibaby/ui": "workspace:*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@paulibaby/tsconfig": "workspace:*",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.0"
+  }
+}
+
+
+apps/agent/tsconfig.json
+
+
+JSON
+
+{
+  "extends": "@paulibaby/tsconfig/base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "types": ["@cloudflare/workers-types"]
+  },
+  "include": ["src", "vite.config.ts"]
+}
+
+
+apps/agent/vite.config.ts
+
+
+TypeScript
+
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+
+
+export default defineConfig({
+  plugins: [react()],
+  base: "/agent/"
+});
+
+
+apps/agent/wrangler.jsonc
+
+
+Code snippet
+
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "paulibaby-agent",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-06-11",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS"
+  },
+  "containers": [
+    {
+      "class_name": "AgentContainer",
+      "image": "./container/Dockerfile",
+      "image_build_context": "."
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "AGENT_CONTAINER", "class_name": "AgentContainer" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["AgentContainer"] }
+  ]
+}
+
+
+apps/agent/container/Dockerfile
+
+
+Dockerfile
+
+FROM node:22-slim
+WORKDIR /app
+COPY container/server.mjs .
+EXPOSE 8080
+CMD ["node", "server.mjs"]
+
+
+apps/agent/container/server.mjs
+
+
+JavaScript
+
+import { createServer } from "node:http";
+
+
+const server = createServer((req, res) => {
+  res.writeHead(200, { "content-type": "application/json" });
+  res.end(JSON.stringify({ ok: true, path: req.url }));
+});
+
+
+server.listen(8080, "0.0.0.0");
+
+
+apps/agent/src/worker/index.ts
+
+
+TypeScript
+
+import { DurableObject } from "cloudflare:workers";
+
+
+export interface Env {
+  ASSETS: Fetcher;
+  AGENT_CONTAINER: DurableObjectNamespace<AgentContainer>;
+}
+
+
+export class AgentContainer extends DurableObject<Env> {
+  async fetch(request: Request): Promise<Response> {
+    // Forward stripped path to the container runtime on port 8080
+    const url = new URL(request.url);
+    url.pathname = url.pathname.replace(/^\/agent\/api/, "") || "/";
+    return this.ctx.container!.getTcpPort(8080).fetch(new Request(url, request));
+  }
+}
+
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url);
+
+
+    if (url.pathname.startsWith("/agent/api")) {
+      const id = env.AGENT_CONTAINER.idFromName("default");
+      return env.AGENT_CONTAINER.get(id).fetch(request);
+    }
+
+
+    return env.ASSETS.fetch(request);
+  }
+};
+
+
+apps/agent/index.html
+
+
+HTML
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>paulibaby — Agent</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/ui/main.tsx"></script>
+  </body>
+</html>
+
+
+apps/agent/src/ui/main.tsx
+
+
+TypeScript
+
+import { StrictMode, useState } from "react";
+import { createRoot } from "react-dom/client";
+import "@paulibaby/ui/tokens.css";
+import { AppShell } from "@paulibaby/ui";
+
+
+function AgentApp() {
+  const [status, setStatus] = useState<string>("Idle");
+
+
+  async function ping() {
+    setStatus("Checking...");
+    const res = await fetch("/agent/api/health");
+    setStatus(await res.text());
+  }
+
+
+  return (
+    <AppShell title="Agent">
+      <p>Container-backed agent UI at /agent</p>
+      <button onClick={ping}>Ping Container API</button>
+      <pre>{status}</pre>
+    </AppShell>
+  );
+}
+
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <AgentApp />
+  </StrictMode>
+);
+
+
+Quick Setup Commands
+Bash
+
+pnpm install
+pnpm typecheck
+pnpm --filter @paulibaby/public dev
+
+
+(Note: pnpm install installs only React 19, Vite 6, TypeScript, and Wrangler across the entire workspace—zero CSS frameworks or component libraries).

@@ -1,0 +1,81 @@
+﻿Paulibaby Cloudflare monorepo
+Moving to a pnpm monorepo with Git worktrees is the exact right fit here—it lets you isolate each app in its own working directory while keeping shared UI components, TypeScript configs, and Wrangler deployments tightly organised in one place.
+Because your agent runs as a Cloudflare Container app (backed by a Worker and Durable Object), keeping its Dockerfile and backend runtime inside its own app workspace avoids bloating your lightweight static Workers (public, tools, and publisher).
+Recommended Monorepo Layout
+Structuring the repo into apps/ (your deployable Workers) and packages/ (shared UI and utilities) keeps each worktree focused and prevents cross-app dependency bloat:
+ ASCII diagram 
+
+ASCII
+paulibaby-monorepo/
+├── pnpm-workspace.yaml
+├── package.json
+├── apps/
+│   ├── router/                 # Entry Worker on paulibaby.com/* (Service Bindings)
+│   │   ├── src/index.ts
+│   │   └── wrangler.jsonc
+│   ├── public/                 # React + Vite + CSS Modules (paulibaby.com/)
+│   │   ├── src/
+│   │   ├── vite.config.ts
+│   │   └── wrangler.jsonc
+│   ├── tools/                  # React + Vite + CSS Modules (paulibaby.com/tools)
+│   │   ├── src/
+│   │   ├── vite.config.ts
+│   │   └── wrangler.jsonc
+│   ├── publisher/              # Tiptap Editor SPA (paulibaby.com/publish)
+│   │   ├── src/
+│   │   ├── vite.config.ts
+│   │   └── wrangler.jsonc
+│   └── agent/                  # Cloudflare Container + Worker (paulibaby.com/agent)
+│       ├── container/          # Dockerfile & Python/Node agent runtime
+│       ├── src/worker/         # Worker + Durable Object container controller
+│       ├── src/ui/             # React frontend for the agent
+│       └── wrangler.jsonc
+└── packages/
+    ├── ui/                     # Shared AppShell, TopNav, Fluent UI wrappers, CSS tokens
+    │   ├── src/
+    │   └── package.json
+    └── tsconfig/               # Strict base TypeScript configs
+Use code with caution.
+________________
+
+
+How Git Worktrees Fit Your Workflow
+Using worktrees alongside a pnpm workspace lets you work on tools, publisher, and agent simultaneously in separate folders/terminals without switching branches or re-installing node_modules:
+1. Keep a bare or main checkout at ~/repos/paulibaby-main on the main branch.
+2. Spin up app-specific worktrees in sibling folders when building features:
+bash
+
+git worktree add ../wt-tools feat/tools-extraction
+git worktree add ../wt-publisher feat/publisher-tiptap
+git worktree add ../wt-agent feat/agent-container
+   3. 
+Use code with caution.
+   4. Run filtered commands per worktree: Because pnpm links workspace packages (@paulibaby/ui) locally, you can build, preview, and deploy a single app from its worktree without touching the others:
+bash
+
+pnpm --filter @paulibaby/tools dev
+pnpm --filter @paulibaby/tools deploy
+      5. 
+Use code with caution.
+      6. Merge cleanly to main: Once tested, merge each worktree branch into main and let your CI/CD (or local deploy script) deploy only the Workers whose workspace directories changed.
+________________
+
+
+Key Architecture Details for the Agent Container App
+         * Keep container builds isolated: Placing Dockerfile and image_build_context: "." inside apps/agent/ ensures wrangler deploy only sends the agent's container context to Cloudflare—not the frontend code from public, tools, or publisher.
+         * Local WSL development: Since Cloudflare Containers require Linux/WSL for local Docker builds, you can develop public, tools, and publisher natively or in WSL with vite / wrangler dev, while running apps/agent inside your WSL Docker environment.
+         * Subpath routing with Containers: If you route ://paulibaby.com* through your router Worker to env.AGENT.fetch(request), ensure your Vite base is set to '/agent/' and your Durable Object / container proxy strips or forwards the /agent prefix consistently.
+If you'd like to get this scaffolded quickly, let me know:
+         * Whether you want the starter pnpm-workspace.yaml and wrangler.jsonc files for the router and four apps
+         * If you need a migration plan to merge your two existing Git repos into this monorepo while preserving commit history
+
+
+________________
+
+
+Missing Sections & Production Roadmap
+         7. CI/CD Pipeline & Automated Deployment: Configure GitHub Actions to automatically run target filtering commands (e.g., pnpm --filter <app> deploy) based on affected paths in pull requests and merges into the main branch.
+         8. Environment Variables & Secrets Management: Establish standard Wrangler secrets binding rules and shared environment variables across apps/ and Cloudflare Workers, separating staging and production environments clearly in wrangler.jsonc configuration files.
+         9. Root Orchestration & Scripts: Define root-level package.json lifecycle scripts (e.g., pnpm build, pnpm dev, pnpm lint) to orchestrate cross-package tasks and parallel execution seamlessly.
+         10. Testing & Quality Assurance Strategy: Set up unit and integration testing leveraging Vitest and Cloudflare Miniflare/workerd integration tests for Worker bindings, along with TypeScript type-checking across all monorepo workspaces.
+         11. Migration Execution Details: Follow a step-by-step strategy using git subtree or git filter-repo to merge existing repositories into designated subdirectories within apps/ while preserving complete Git history.

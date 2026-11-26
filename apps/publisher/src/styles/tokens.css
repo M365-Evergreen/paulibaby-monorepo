@@ -1,0 +1,50 @@
+:root {
+  /* Neutral surfaces with high-contrast text (aligned with monorepo tokens) */
+  --color-bg-primary: #ffffff;
+  --color-bg-surface: #ededed;
+  --color-bg-sidebar: #fafafa;
+  --color-bg-canvas: #f2f3f5;
+  --color-bg-hover: #f4f4f5;
+  --color-text-primary: #242424;
+  --color-text-secondary: #656565;
+  --color-border: #e6e6e6;
+  --color-border-strong: #d4d4d8;
+
+  /* Interactive & Focus States */
+  --color-accent: #242424;
+  --color-accent-hover: #404040;
+  --color-accent-text: #ffffff;
+  --color-accent-soft: #eef2ff;
+  --color-accent-tint: #1d4ed8;
+  --color-focus-ring: #2563eb;
+  --color-danger: #dc2626;
+  --color-danger-bg: #fef2f2;
+  --color-success: #15803d;
+  --color-highlight-bg: #fef08a;
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: Georgia, Cambria, 'Times New Roman', Times, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.75rem;
+  --line-height-base: 1.6;
+
+  /* Spacing & Layout */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --container-max-width: 64rem;
+  --doc-page-width: 816px;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
+  --shadow-sheet: 0 4px 24px rgba(15, 23, 42, 0.08), 0 1px 4px rgba(15, 23, 42, 0.05);
+}
