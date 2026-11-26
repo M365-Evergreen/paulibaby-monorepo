@@ -1,3 +1,7 @@
+peerDependencyRules:
+  ignoreMissing:
+  - "@babel/*"
+  - "@eslint/*"
 packages:
   - "apps/*"
   - "packages/*"
