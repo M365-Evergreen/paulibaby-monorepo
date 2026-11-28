@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "id": "chat",
+      "label": "Chat",
+      "hidden": false,
+      "icon": "message-square",
+      "href": "/",
+      "children": []
+    },
+    {
+      "id": "search",
+      "label": "Search",
+      "hidden": false,
+      "icon": "search",
+      "href": "/search",
+      "children": []
+    },
+    {
+      "id": "documents",
+      "label": "Documents",
+      "hidden": false,
+      "icon": "library",
+      "href": "/documents",
+      "children": []
+    },
+    {
+      "id": "workflows",
+      "label": "Workflows",
+      "hidden": false,
+      "icon": "workflow",
+      "href": "/workflows",
+      "children": []
+    },
+    {
+      "id": "tools",
+      "label": "Tools",
+      "hidden": false,
+      "icon": "plug",
+      "href": "/tools",
+      "children": []
+    },
+    {
+      "id": "agents",
+      "label": "Agents",
+      "hidden": false,
+      "icon": "bot",
+      "href": "/agents",
+      "children": []
+    },
+    {
+      "id": "workspaces",
+      "label": "Workspaces",
+      "hidden": false,
+      "icon": "folder-kanban",
+      "href": "/workspaces",
+      "children": []
+    }
+  ]
+}

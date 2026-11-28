@@ -11,6 +11,7 @@
     "dev:publisher": "pnpm --filter @paulibaby/publisher dev",
     "dev:agent": "pnpm --filter @paulibaby/agent dev",
     "dev:admin": "pnpm --filter @paulibaby/admin dev",
+    "dev:builder": "pnpm --filter @paulibaby/builder dev",
     "create:component": "node scripts/create-component.js"
   },
   "devDependencies": {

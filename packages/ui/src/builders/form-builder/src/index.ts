@@ -76,6 +76,3 @@ export { validateField, validateForm, validateStep } from './utils/validation';
 export { schemaToJsonSchema, jsonSchemaToSchema, exportSchemaAsJson, importSchemaFromJson } from './utils/jsonSchema';
 export { generateId, generateFieldId, generateStepId, generateFormId } from './utils/id';
 
-// Styles
-export { /* CSS Variables */ } from './styles/variables.css';
-export { /* Global Styles */ } from './styles/globals.css';
