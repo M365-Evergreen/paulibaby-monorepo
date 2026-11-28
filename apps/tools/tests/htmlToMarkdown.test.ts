@@ -117,6 +117,6 @@ describe("apps/tools deployment config (zero-AI)", () => {
       ...(pkg.dependencies ?? {}),
       ...(pkg.devDependencies ?? {}),
     });
-    assert.deepEqual(deps.sort(), ["react", "react-dom", "turndown"]);
+    assert.deepEqual(deps.sort(), ["@paulibaby/ui", "react", "react-dom", "turndown"]);
   });
 });

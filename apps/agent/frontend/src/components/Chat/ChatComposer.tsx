@@ -20,6 +20,7 @@ export const ChatComposer: FC<ChatComposerProps> = ({
   className,
 }) => {
   const [draft, setDraft] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const inputId = useId();
   const hintId = useId();
 
@@ -27,11 +28,18 @@ export const ChatComposer: FC<ChatComposerProps> = ({
 
   const submitMessage = async () => {
     const trimmed = draft.trim();
-    if (!trimmed || disabled || busy) {
+    if (!trimmed || disabled || busy || isSubmitting) {
       return;
     }
-    setDraft('');
-    await onSend(trimmed);
+    setIsSubmitting(true);
+    try {
+      await onSend(trimmed);
+      setDraft((current) => (current.trim() === trimmed ? '' : current));
+    } catch {
+      // Preserve draft on failed send so the user does not lose unsent text.
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -88,7 +96,7 @@ export const ChatComposer: FC<ChatComposerProps> = ({
               type="submit"
               className={styles.sendButton}
               aria-label="Send message"
-              disabled={disabled || draft.trim().length === 0}
+              disabled={disabled || isSubmitting || draft.trim().length === 0}
             >
               <SendHorizontal size={16} aria-hidden="true" />
               <span>Send</span>

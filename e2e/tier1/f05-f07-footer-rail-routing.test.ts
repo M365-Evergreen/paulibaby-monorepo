@@ -3,6 +3,7 @@ import path from 'node:path';
 import { after, before, describe, it } from 'node:test';
 import type { Browser } from '@playwright/test';
 import { installAgentMock } from '../lib/agent-mock.ts';
+import { normalizeCssColor } from '../lib/a11y.ts';
 import { REPO_ROOT } from '../lib/env.ts';
 import { launchBrowser, pw, withIsolatedPage } from '../lib/playwright.ts';
 import {
@@ -11,7 +12,9 @@ import {
   getFooter,
   getNavItems,
   getNewButton,
+  getPrimaryNav,
   getSettingsButton,
+  isNavItemActive,
 } from '../lib/selectors.ts';
 import { startSpaStaticServer, type SpaStaticServer } from '../lib/static-server.ts';
 
@@ -147,6 +150,9 @@ describe('Tier 1 — Footer, Rail & Routing Features F5–F7', () => {
       await pw.expect(toggle).toBeVisible();
       await toggle.click();
 
+      await pw.expect
+        .poll(async () => (await getAside(page).boundingBox())?.width ?? 999)
+        .toBeLessThanOrEqual(76);
       const box = await getAside(page).boundingBox();
       assert.ok(
         box && box.width >= 48 && box.width <= 76,
@@ -192,18 +198,64 @@ describe('Tier 1 — Footer, Rail & Routing Features F5–F7', () => {
       await page.goto(server.url, { waitUntil: 'domcontentloaded' });
 
       await getCollapseToggle(page).click();
-      const items = getNavItems(page);
-      const count = await items.count();
-      assert.ok(count >= 2, 'Nav items must remain rendered in collapsed rail');
+      const nav = getPrimaryNav(page);
+      await pw.expect(nav).toBeVisible();
 
-      for (let i = 0; i < count; i += 1) {
-        const item = items.nth(i);
-        await pw.expect(item).toBeVisible();
-        assert.ok((await item.locator('svg').count()) > 0, `Collapsed nav item ${i} missing SVG icon`);
-        const accName = await item.evaluate(
-          (el) => el.getAttribute('aria-label')?.trim() || el.getAttribute('title')?.trim() || el.textContent?.trim() || '',
-        );
-        assert.ok(accName.length > 0, `Collapsed nav item ${i} missing accessible name`);
+      const navTriggers = await nav.evaluate((navEl) => {
+        const treeItems = Array.from(navEl.querySelectorAll('[role="treeitem"]'));
+        const candidates =
+          treeItems.length > 0
+            ? treeItems
+            : Array.from(navEl.querySelectorAll('a, button'));
+
+        return candidates.map((el, idx) => {
+          const style = window.getComputedStyle(el);
+          const rect = el.getBoundingClientRect();
+          const row = el.matches('[role="treeitem"]')
+            ? el.querySelector(':scope > div') ?? el
+            : el.closest('[role="treeitem"] > div') ?? el.closest('li') ?? el;
+          const svg = row.querySelector('svg');
+          const svgStyle = svg ? window.getComputedStyle(svg) : null;
+          const svgRect = svg ? svg.getBoundingClientRect() : null;
+          const interactive = el.matches('[role="treeitem"]')
+            ? el.querySelector('a, button') ?? el
+            : el;
+          const accName =
+            interactive.getAttribute('aria-label')?.trim() ||
+            el.getAttribute('aria-label')?.trim() ||
+            interactive.getAttribute('title')?.trim() ||
+            el.getAttribute('title')?.trim() ||
+            (interactive.textContent ?? '').trim();
+
+          return {
+            idx,
+            visible:
+              style.display !== 'none' &&
+              style.visibility !== 'hidden' &&
+              rect.width > 0 &&
+              rect.height > 0,
+            hasVisibleSvg: Boolean(
+              svg &&
+                svgStyle &&
+                svgStyle.display !== 'none' &&
+                svgStyle.visibility !== 'hidden' &&
+                svgRect &&
+                svgRect.width > 0 &&
+                svgRect.height > 0,
+            ),
+            accName,
+          };
+        });
+      });
+
+      const visibleTriggers = navTriggers.filter((t) => t.visible);
+      assert.ok(
+        visibleTriggers.length >= 2,
+        `Expected >= 2 visible collapsed nav triggers, found ${visibleTriggers.length}`,
+      );
+      for (const trigger of visibleTriggers) {
+        assert.equal(trigger.hasVisibleSvg, true, `Collapsed nav item ${trigger.idx} missing visible <svg> icon`);
+        assert.ok(trigger.accName.length > 0, `Collapsed nav item ${trigger.idx} missing accessible name`);
       }
       assertNoRuntimeErrors();
     });
@@ -272,7 +324,7 @@ describe('Tier 1 — Footer, Rail & Routing Features F5–F7', () => {
       await page.goBack();
       const restoredPath = await page.evaluate(() => window.location.pathname);
       assert.equal(restoredPath, firstPath, 'goBack() must restore first route pathname');
-      await pw.expect(items.nth(0)).toHaveAttribute('aria-current', 'page');
+      await pw.expect.poll(() => isNavItemActive(items.nth(0))).toBe(true);
       assertNoRuntimeErrors();
     });
   });
@@ -292,7 +344,7 @@ describe('Tier 1 — Footer, Rail & Routing Features F5–F7', () => {
 
       const forwardPath = await page.evaluate(() => window.location.pathname);
       assert.equal(forwardPath, secondPath, 'goForward() must restore second route pathname');
-      await pw.expect(items.nth(1)).toHaveAttribute('aria-current', 'page');
+      await pw.expect.poll(() => isNavItemActive(items.nth(1))).toBe(true);
       assertNoRuntimeErrors();
     });
   });
@@ -304,7 +356,7 @@ describe('Tier 1 — Footer, Rail & Routing Features F5–F7', () => {
       const secondHref = (await getNavItems(page).nth(1).getAttribute('href')) ?? '/item-2';
 
       await page.goto(`${server.url}${secondHref}`, { waitUntil: 'domcontentloaded' });
-      await pw.expect(getNavItems(page).nth(1)).toHaveAttribute('aria-current', 'page');
+      await pw.expect.poll(() => isNavItemActive(getNavItems(page).nth(1))).toBe(true);
       assertNoRuntimeErrors();
     });
   });
@@ -327,8 +379,16 @@ describe('Tier 1 — Footer, Rail & Routing Features F5–F7', () => {
         };
       });
 
-      assert.equal(computed.varBgPrimary, '#ffffff', 'Expected --color-bg-primary token to be #ffffff');
-      assert.equal(computed.varTextPrimary, '#242424', 'Expected --color-text-primary token to be #242424');
+      assert.equal(
+        normalizeCssColor(computed.varBgPrimary),
+        '#ffffff',
+        `Expected --color-bg-primary token to normalize to #ffffff, got ${computed.varBgPrimary}`,
+      );
+      assert.equal(
+        normalizeCssColor(computed.varTextPrimary),
+        '#242424',
+        `Expected --color-text-primary token to normalize to #242424, got ${computed.varTextPrimary}`,
+      );
       assert.ok(computed.varFontSans.length > 0, 'Expected --font-sans token to be defined');
       assert.equal(computed.bg, 'rgb(255, 255, 255)', `Expected body background rgb(255, 255, 255), got ${computed.bg}`);
       assert.equal(computed.color, 'rgb(36, 36, 36)', `Expected body color rgb(36, 36, 36), got ${computed.color}`);

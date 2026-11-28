@@ -11,6 +11,7 @@
     "deploy": "vite build && wrangler deploy"
   },
   "dependencies": {
+    "@paulibaby/ui": "workspace:*",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "turndown": "^7.2.5"

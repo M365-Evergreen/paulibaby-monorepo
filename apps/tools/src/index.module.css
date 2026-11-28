@@ -1,5 +1,5 @@
-@import '../../../packages/ui/src/styles/tokens.css';
-@import '../../../packages/ui/src/styles/layout.css';
+@import '@paulibaby/ui/styles/tokens.css';
+@import '@paulibaby/ui/styles/layout.css';
 
 .tool-panel {
   padding: var(--space-md, 1rem);

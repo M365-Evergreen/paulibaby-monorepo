@@ -1,3 +1,3 @@
-`pnpm run create:component` **Navbar**
+`pnpm run create:component` **Image**
 
- `TabsList`or `node scripts/create-component.js TabsList`
+ `TabsList`or `node scripts/create-component.js Text` Image

@@ -1,13 +1,13 @@
 import React from 'react';
-import styles from './TabsLis.module.css';
-import type { TabsLisProps } from './component.types';
+import styles from './TabsList.module.css';
+import type { TabsListProps } from './component.types';
 
-const TabsLis: React.FC<TabsLisProps> = (props) => {
+export const TabsList: React.FC<TabsListProps> = ({ className, children, ...props }) => {
   return (
-    <div className={styles.root}>
-      {/* TODO: implement TabsLis */}
+    <div className={[styles.root, className].filter(Boolean).join(' ')} role="tablist" {...props}>
+      {children}
     </div>
   );
 };
 
-export default TabsLis;
+export default TabsList;

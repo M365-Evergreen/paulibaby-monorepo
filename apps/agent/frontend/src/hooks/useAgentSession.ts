@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useAgent } from 'agents/react';
 import { useAgentChat, type UseAgentChatOptions } from '@cloudflare/ai-chat/react';
 import type { UIMessage } from 'ai';
 
-import type { AgentState } from '../../../../backend/src/agent';
+import type { AgentState } from '../../../backend/src/agent';
 import type {
   AgentFileEntry,
   ChatConnectionState,
@@ -28,6 +28,7 @@ interface FetchMetadata {
 }
 
 const DEFAULT_AGENT_NAME = 'cf-ai-paulibaby';
+const fetchMetadataCache = new Map<string, FetchMetadata>();
 
 function buildGetMessagesUrl(baseUrl: string): string {
   const parsed = new URL(baseUrl);
@@ -48,16 +49,20 @@ export function useAgentSession(options: UseAgentSessionOptions): ChatSessionVie
     useAgentChatHook = useAgentChat,
   } = options;
 
+  const metaKey = `${agentName}|${sessionId}`;
+
   const [connectionState, setConnectionState] = useState<ChatConnectionState>(
     enabled ? 'connecting' : 'disconnected'
   );
-  const [storageState, setStorageState] = useState<FetchMetadata>({
-    sessionId,
-    status: 'idle',
-    notice: null,
+  const [storageState, setStorageState] = useState<FetchMetadata>(() => {
+    return (
+      fetchMetadataCache.get(metaKey) ?? {
+        sessionId,
+        status: 'idle',
+        notice: null,
+      }
+    );
   });
-
-  const lastFetchMetaRef = useRef<FetchMetadata | null>(null);
 
   const agent = useAgentHook<AgentState>({
     agent: agentName,
@@ -75,12 +80,11 @@ export function useAgentSession(options: UseAgentSessionOptions): ChatSessionVie
   >(
     async ({ url }) => {
       if (!url) {
-        const meta: FetchMetadata = {
+        fetchMetadataCache.set(metaKey, {
           sessionId,
           status: 'local-fallback',
           notice: 'Backend URL unavailable; running in local fallback mode.',
-        };
-        lastFetchMetaRef.current = meta;
+        });
         return [];
       }
 
@@ -90,29 +94,29 @@ export function useAgentSession(options: UseAgentSessionOptions): ChatSessionVie
         });
 
         if (response.status === 401 || response.status === 403) {
-          lastFetchMetaRef.current = {
+          fetchMetadataCache.set(metaKey, {
             sessionId,
             status: 'auth-required',
             notice: 'Remote history is auth-protected; running in local session mode.',
-          };
+          });
           return [];
         }
 
         if (!response.ok) {
-          lastFetchMetaRef.current = {
+          fetchMetadataCache.set(metaKey, {
             sessionId,
             status: 'unavailable',
             notice: 'Remote storage unavailable; messages apply to this browser session.',
-          };
+          });
           return [];
         }
 
         const text = await response.text();
-        lastFetchMetaRef.current = {
+        fetchMetadataCache.set(metaKey, {
           sessionId,
           status: 'remote',
           notice: null,
-        };
+        });
 
         if (!text.trim()) {
           return [];
@@ -121,15 +125,15 @@ export function useAgentSession(options: UseAgentSessionOptions): ChatSessionVie
         const parsed = JSON.parse(text);
         return Array.isArray(parsed) ? (parsed as UIMessage[]) : [];
       } catch {
-        lastFetchMetaRef.current = {
+        fetchMetadataCache.set(metaKey, {
           sessionId,
           status: 'local-fallback',
           notice: 'Backend unreachable; running in local fallback mode.',
-        };
+        });
         return [];
       }
     },
-    [sessionId]
+    [metaKey, sessionId]
   );
 
   const resolvedGetInitialMessages =
@@ -145,15 +149,24 @@ export function useAgentSession(options: UseAgentSessionOptions): ChatSessionVie
   });
 
   useEffect(() => {
-    const latest = lastFetchMetaRef.current;
+    const latest = fetchMetadataCache.get(metaKey);
     if (
       latest &&
       latest.sessionId === sessionId &&
-      (latest.status !== storageState.status || latest.notice !== storageState.notice)
+      (latest.sessionId !== storageState.sessionId ||
+        latest.status !== storageState.status ||
+        latest.notice !== storageState.notice)
     ) {
       setStorageState(latest);
     }
-  }, [sessionId, chat.messages.length, storageState.status, storageState.notice]);
+  }, [
+    metaKey,
+    sessionId,
+    chat.messages.length,
+    storageState.sessionId,
+    storageState.status,
+    storageState.notice,
+  ]);
 
   const sendMessage = useCallback(
     async (text: string) => {

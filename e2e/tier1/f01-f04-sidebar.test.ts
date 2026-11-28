@@ -5,7 +5,7 @@ import type { Browser } from '@playwright/test';
 import { installAgentMock } from '../lib/agent-mock.ts';
 import { parseCssColor, relativeLuminance } from '../lib/a11y.ts';
 import { REPO_ROOT } from '../lib/env.ts';
-import { launchBrowser, pw, withIsolatedPage } from '../lib/playwright.ts';
+import { launchBrowser, pw, STREAM_TIMEOUT_MS, withIsolatedPage } from '../lib/playwright.ts';
 import {
   getAside,
   getCollapseToggle,
@@ -14,6 +14,8 @@ import {
   getNavItems,
   getNewButton,
   getPrimaryNav,
+  getSectionInteractiveItems,
+  isNavItemActive,
   isSegmentActive,
 } from '../lib/selectors.ts';
 import { startSpaStaticServer, type SpaStaticServer } from '../lib/static-server.ts';
@@ -93,6 +95,9 @@ describe('Tier 1 — Sidebar Features F1–F4', () => {
       await toggle.click();
 
       await pw.expect(toggle).toHaveAttribute('aria-expanded', 'false');
+      await pw.expect
+        .poll(async () => (await aside.boundingBox())?.width ?? 999)
+        .toBeLessThanOrEqual(80);
       const box = await aside.boundingBox();
       assert.ok(box && box.width > 0 && box.width <= 80, `Expected collapsed width <= 80px, got ${box?.width}`);
       assertNoRuntimeErrors();
@@ -112,6 +117,9 @@ describe('Tier 1 — Sidebar Features F1–F4', () => {
       await toggle.click();
       await pw.expect(toggle).toHaveAttribute('aria-expanded', 'true');
 
+      await pw.expect
+        .poll(async () => (await aside.boundingBox())?.width ?? 0)
+        .toBeGreaterThanOrEqual(220);
       const box = await aside.boundingBox();
       assert.ok(box && box.width >= 220, `Expected expanded width >= 220px, got ${box?.width}`);
       assertNoRuntimeErrors();
@@ -278,12 +286,17 @@ describe('Tier 1 — Sidebar Features F1–F4', () => {
       });
       await page.goto(server.url, { waitUntil: 'domcontentloaded' });
 
+      await pw.expect(page.locator('main')).toContainText('Prior answer', {
+        timeout: STREAM_TIMEOUT_MS,
+      });
+
       const newBtn = getNewButton(page);
       await pw.expect(newBtn).toBeVisible();
       await newBtn.click();
 
-      const mainText = await page.locator('main').innerText();
-      assert.ok(!mainText.includes('Prior answer'), 'Expected + New to clear/reset active thread view');
+      await pw.expect(page.locator('main')).not.toContainText('Prior answer', {
+        timeout: STREAM_TIMEOUT_MS,
+      });
       assertNoRuntimeErrors();
     });
   });
@@ -320,10 +333,13 @@ describe('Tier 1 — Sidebar Features F1–F4', () => {
 
       for (let i = 0; i < count; i += 1) {
         const item = items.nth(i);
-        const svgCount = await item.locator('svg').count();
+        const svg = item.locator(
+          'xpath=.//*[local-name()="svg"] | ancestor::*[@role="treeitem"][1]/div[1]//*[local-name()="svg"] | ancestor::li[1]/*[not(self::ul) and not(self::ol)]/descendant-or-self::*[local-name()="svg"]',
+        );
+        const svgCount = await svg.count();
         assert.ok(svgCount > 0, `Nav item ${i} missing leading <svg> icon`);
-        const svgBox = await item.locator('svg').first().boundingBox();
-        assert.ok(svgBox && svgBox.width > 0, `Nav item ${i} <svg> has zero width`);
+        const svgBox = await svg.first().boundingBox();
+        assert.ok(svgBox && svgBox.width > 0 && svgBox.height > 0, `Nav item ${i} <svg> has zero dimensions`);
         const text = (await item.innerText()).trim();
         assert.ok(text.length > 0, `Nav item ${i} missing visible label text`);
       }
@@ -342,14 +358,10 @@ describe('Tier 1 — Sidebar Features F1–F4', () => {
 
       const second = items.nth(1);
       await second.click();
-      const ariaCurrent = await second.getAttribute('aria-current');
-      const treeItemSelected = await second
-        .locator('xpath=ancestor-or-self::*[@role="treeitem"][1]')
-        .getAttribute('aria-selected')
-        .catch(() => null);
-      assert.ok(
-        ariaCurrent === 'page' || treeItemSelected === 'true',
-        `Expected active indicator on clicked nav item (aria-current=${ariaCurrent}, aria-selected=${treeItemSelected})`,
+      assert.equal(
+        await isNavItemActive(second),
+        true,
+        'Expected active indicator (aria-current="page" or aria-selected="true") on clicked nav item',
       );
       assertNoRuntimeErrors();
     });
@@ -382,8 +394,7 @@ describe('Tier 1 — Sidebar Features F1–F4', () => {
       const aside = getAside(page);
       const pinnedHeading = aside.getByText(/^Pinned$/i).first();
       await pw.expect(pinnedHeading).toBeVisible();
-      const sectionItems = pinnedHeading
-        .locator('xpath=following-sibling::*[1]//button | xpath=following-sibling::*[1]//a | xpath=ancestor::section[1]//button | xpath=ancestor::section[1]//a');
+      const sectionItems = getSectionInteractiveItems(pinnedHeading);
       const count = await sectionItems.count();
       assert.ok(count >= 1, 'Expected at least 1 item under Pinned section');
       assert.ok((await sectionItems.first().locator('svg').count()) > 0, 'Pinned item must include icon');
@@ -399,8 +410,7 @@ describe('Tier 1 — Sidebar Features F1–F4', () => {
       const aside = getAside(page);
       const projectsHeading = aside.getByText(/^Projects$/i).first();
       await pw.expect(projectsHeading).toBeVisible();
-      const sectionItems = projectsHeading
-        .locator('xpath=following-sibling::*[1]//button | xpath=following-sibling::*[1]//a | xpath=ancestor::section[1]//button | xpath=ancestor::section[1]//a');
+      const sectionItems = getSectionInteractiveItems(projectsHeading);
       const count = await sectionItems.count();
       assert.ok(count >= 1, 'Expected at least 1 item under Projects section');
       assert.ok((await sectionItems.first().locator('svg').count()) > 0, 'Project item must include icon');
@@ -443,9 +453,7 @@ describe('Tier 1 — Sidebar Features F1–F4', () => {
       const aside = getAside(page);
       const recentHeading = aside.getByText(/^Recent$/i).first();
       await pw.expect(recentHeading).toBeVisible();
-      const recentBtn = recentHeading
-        .locator('xpath=following-sibling::*[1]//button | xpath=following-sibling::*[1]//a | xpath=ancestor::section[1]//button | xpath=ancestor::section[1]//a')
-        .first();
+      const recentBtn = getSectionInteractiveItems(recentHeading).first();
       await pw.expect(recentBtn).toBeVisible();
       await recentBtn.click();
 

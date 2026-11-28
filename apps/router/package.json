@@ -5,8 +5,11 @@
   "main": "src/index.ts",
   "scripts": {
     "dev": "wrangler dev",
-    "build": "wrangler publish --dry-run",
-    "deploy": "wrangler publish"
+    "build": "wrangler deploy --dry-run",
+    "deploy": "wrangler deploy"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "wrangler": "4.168.0",
+    "@cloudflare/workers-types": "5.20261125.1"
+  }
 }

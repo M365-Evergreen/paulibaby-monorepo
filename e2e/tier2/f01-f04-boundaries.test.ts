@@ -15,6 +15,7 @@ import {
   getNavItems,
   getNewButton,
   getPrimaryNav,
+  getSectionInteractiveItems,
   isSegmentActive,
 } from '../lib/selectors.ts';
 import { startSpaStaticServer, type SpaStaticServer } from '../lib/static-server.ts';
@@ -72,6 +73,16 @@ describe('Tier 2 — Boundary & Negative Cases F1–F4', () => {
       await toggle.click();
 
       const expanded = await toggle.getAttribute('aria-expanded');
+      if (expanded === 'true') {
+        await pw.expect
+          .poll(async () => (await getAside(page).boundingBox())?.width ?? 0)
+          .toBeGreaterThanOrEqual(200);
+      } else {
+        assert.equal(expanded, 'false');
+        await pw.expect
+          .poll(async () => (await getAside(page).boundingBox())?.width ?? 999)
+          .toBeLessThanOrEqual(80);
+      }
       const box = await getAside(page).boundingBox();
       assert.ok(box, 'Aside bounding box must exist');
       if (expanded === 'true') {
@@ -243,8 +254,21 @@ describe('Tier 2 — Boundary & Negative Cases F1–F4', () => {
         await page.keyboard.press('Tab');
         const inside = await page.evaluate(() => {
           const active = document.activeElement;
-          const group = document.querySelector('aside [role="tablist"], aside [role="radiogroup"]');
-          return Boolean(active && group && group.contains(active));
+          const aside = document.querySelector('aside');
+          if (!active || !aside) return false;
+          const group =
+            aside.querySelector(
+              '[role="tablist"], [role="radiogroup"], [role="group"]:has(button[aria-pressed])',
+            ) ??
+            Array.from(aside.querySelectorAll('div, section')).find(
+              (el) => el.querySelectorAll(':scope > button[aria-pressed]').length >= 2,
+            ) ??
+            Array.from(aside.querySelectorAll('div, section')).find(
+              (el) =>
+                el.querySelectorAll('button[aria-pressed]').length >= 2 &&
+                !el.querySelector('nav, header, footer'),
+            );
+          return Boolean(group && group.contains(active));
         });
         if (!inside) {
           leftGroup = true;
@@ -376,9 +400,7 @@ describe('Tier 2 — Boundary & Negative Cases F1–F4', () => {
       const asideBox = await aside.boundingBox();
       assert.ok(asideBox && asideBox.width <= 280, `Expanded sidebar width ${asideBox?.width} exceeds 280px`);
 
-      const recentItem = recentHeading
-        .locator('xpath=following-sibling::*[1]//button | xpath=following-sibling::*[1]//a | xpath=ancestor::section[1]//button | xpath=ancestor::section[1]//a')
-        .first();
+      const recentItem = getSectionInteractiveItems(recentHeading).first();
       await pw.expect(recentItem).toBeVisible();
       const box = await recentItem.boundingBox();
       assert.ok(box && box.height <= 48, `Recent item wrapped onto multiple lines: height=${box?.height}px`);
@@ -447,9 +469,7 @@ describe('Tier 2 — Boundary & Negative Cases F1–F4', () => {
 
       const recentHeading = getAside(page).getByText(/^Recent$/i).first();
       await pw.expect(recentHeading).toBeVisible();
-      const recentItem = recentHeading
-        .locator('xpath=following-sibling::*[1]//button | xpath=following-sibling::*[1]//a | xpath=ancestor::section[1]//button | xpath=ancestor::section[1]//a')
-        .first();
+      const recentItem = getSectionInteractiveItems(recentHeading).first();
       await pw.expect(recentItem).toBeVisible();
       await recentItem.focus();
       await page.keyboard.press('Enter');

@@ -25,7 +25,7 @@ export const MessageList: FC<MessageListProps> = ({
     liveAnnouncement = 'Recovering response';
   } else if (activeStreaming || status === 'submitted') {
     liveAnnouncement = 'Generating response';
-  } else if (wasStreamingRef.current) {
+  } else if (wasStreamingRef.current && status === 'ready') {
     liveAnnouncement = 'Response ready';
   }
   announcementRef.current = liveAnnouncement;

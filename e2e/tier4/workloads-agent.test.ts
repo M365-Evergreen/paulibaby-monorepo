@@ -14,6 +14,7 @@ import {
   getModeSegments,
   getNavItems,
   getNewButton,
+  getSectionInteractiveItems,
   getSettingsButton,
   getStarterButtons,
   getStopButton,
@@ -71,9 +72,7 @@ describe('Tier 4 — Real-World Agent Application Scenarios (T4-01, T4-02, T4-04
       // 5. Switch to Recent item
       const recentHeading = getAside(page).getByText(/^Recent$/i).first();
       await pw.expect(recentHeading).toBeVisible();
-      const recentBtn = recentHeading
-        .locator('xpath=following-sibling::*[1]//button | xpath=following-sibling::*[1]//a | xpath=ancestor::section[1]//button | xpath=ancestor::section[1]//a')
-        .first();
+      const recentBtn = getSectionInteractiveItems(recentHeading).first();
       await recentBtn.click();
 
       // 6. Collapse sidebar -> navigate -> Back (popstate) -> expand
@@ -201,9 +200,7 @@ describe('Tier 4 — Real-World Agent Application Scenarios (T4-01, T4-02, T4-04
       // 2. Immediately switch Recent, toggle mode, double-toggle collapse, open/close settings
       const recentHeading = getAside(page).getByText(/^Recent$/i).first();
       await pw.expect(recentHeading).toBeVisible();
-      const recentBtn = recentHeading
-        .locator('xpath=following-sibling::*[1]//button | xpath=following-sibling::*[1]//a | xpath=ancestor::section[1]//button | xpath=ancestor::section[1]//a')
-        .first();
+      const recentBtn = getSectionInteractiveItems(recentHeading).first();
       await recentBtn.click();
 
       const segments = getModeSegments(page);

@@ -21,21 +21,31 @@ const UNSAFE_SCRIPT_PATTERNS: ReadonlyArray<{ label: string; pattern: RegExp }> 
   { label: 'wrangler publish', pattern: /\bwrangler\s+publish\b/i },
   {
     label: 'live wrangler deploy (without --dry-run)',
-    pattern: /\bwrangler\s+deploy\b(?![^\r\n]*--dry-run)/i,
+    pattern: /\bwrangler\s+deploy\b(?!.*(?:^|\s)--dry-run(?:\s|$))/i,
   },
   { label: 'git push', pattern: /\bgit\s+push\b/i },
 ];
+
+function splitCommandSegments(scriptCommand: string): string[] {
+  return scriptCommand
+    .split(/\s*(?:&&|\|\||[;|\r\n])\s*/)
+    .map((segment) => segment.trim())
+    .filter((segment) => segment.length > 0);
+}
 
 export function isScriptCommandSafe(scriptCommand: string): {
   safe: boolean;
   reason?: string;
 } {
-  for (const rule of UNSAFE_SCRIPT_PATTERNS) {
-    if (rule.pattern.test(scriptCommand)) {
-      return {
-        safe: false,
-        reason: `Contains forbidden R4 command (${rule.label}): "${scriptCommand}"`,
-      };
+  const segments = splitCommandSegments(scriptCommand);
+  for (const segment of segments) {
+    for (const rule of UNSAFE_SCRIPT_PATTERNS) {
+      if (rule.pattern.test(segment)) {
+        return {
+          safe: false,
+          reason: `Contains forbidden R4 command (${rule.label}): "${scriptCommand}"`,
+        };
+      }
     }
   }
   return { safe: true };

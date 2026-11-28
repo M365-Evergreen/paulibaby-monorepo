@@ -1,14 +1,18 @@
 import React from "react";
-import{Outlet} from "react-router-dom";
-import Header from "../components/Header";
+import Header from "../PublicHeader/PublicHeader";
+import styles from "./AppShell.module.css";
+import type { AppShellProps } from "./AppShell.types";
 
-const AppShell: React.FC = () => {
-	return (
-		<div>
-			<Header />
-			<Outlet />
-		</div>
-	);
+export const AppShell: React.FC<AppShellProps> = ({ title, children }) => {
+  return (
+    <div className={styles.appShell}>
+      <Header />
+      <main className={styles.main ?? ""}>
+        {title && <h1>{title}</h1>}
+        {children}
+      </main>
+    </div>
+  );
 };
 
 export default AppShell;

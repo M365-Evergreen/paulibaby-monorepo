@@ -1,7 +1,13 @@
-export interface AccordionProps {
-  // Define the props for the Accordion component here
+import type { ReactNode, HTMLAttributes, ButtonHTMLAttributes } from 'react';
+
+export interface AccordionProps extends HTMLAttributes<HTMLDivElement> {
+  children?: ReactNode;
 }
 
-export interface AccordionItemProps {
+export interface AccordionHeaderProps extends HTMLAttributes<HTMLDivElement> {
+  children?: ReactNode;
+}
 
+export interface AccordionButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  children?: ReactNode;
 }

@@ -1,5 +1,5 @@
 import React from 'react';
 
-export interface TabsLisProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface TabsListProps extends React.HTMLAttributes<HTMLDivElement> {
   // add custom props here
 }

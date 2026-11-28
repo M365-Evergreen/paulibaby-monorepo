@@ -12,6 +12,7 @@ function getStatusLabel(
   storageStatus: ChatStorageStatus
 ): string {
   if (storageStatus === 'auth-required') return 'Auth-protected storage';
+  if (storageStatus === 'unavailable') return 'Storage unavailable';
   if (storageStatus === 'local-fallback') return 'Local fallback';
   if (connectionState === 'connected') return 'Connected';
   if (connectionState === 'connecting') return 'Connecting…';

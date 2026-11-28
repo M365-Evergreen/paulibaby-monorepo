@@ -25,6 +25,42 @@ export function parseCssColor(css: string): RgbaColor | null {
   };
 }
 
+export function normalizeCssColor(css: string): string {
+  const trimmed = css.trim().toLowerCase();
+  if (!trimmed) return '';
+
+  const hex3 = /^#([0-9a-f])([0-9a-f])([0-9a-f])$/.exec(trimmed);
+  if (hex3) {
+    return `#${hex3[1]}${hex3[1]}${hex3[2]}${hex3[2]}${hex3[3]}${hex3[3]}`;
+  }
+
+  const hex6 = /^#[0-9a-f]{6}$/.exec(trimmed);
+  if (hex6) {
+    return trimmed;
+  }
+
+  const hex4 = /^#([0-9a-f])([0-9a-f])([0-9a-f])f$/.exec(trimmed);
+  if (hex4) {
+    return `#${hex4[1]}${hex4[1]}${hex4[2]}${hex4[2]}${hex4[3]}${hex4[3]}`;
+  }
+
+  const hex8 = /^#([0-9a-f]{6})ff$/.exec(trimmed);
+  if (hex8) {
+    return `#${hex8[1]}`;
+  }
+
+  const rgb = parseCssColor(trimmed);
+  if (rgb && rgb.a >= 0.999) {
+    const toHex = (n: number) =>
+      Math.max(0, Math.min(255, Math.round(n)))
+        .toString(16)
+        .padStart(2, '0');
+    return `#${toHex(rgb.r)}${toHex(rgb.g)}${toHex(rgb.b)}`;
+  }
+
+  return trimmed;
+}
+
 export function relativeLuminance(color: RgbaColor): number {
   const normalize = (channel: number) => {
     const c = channel / 255;

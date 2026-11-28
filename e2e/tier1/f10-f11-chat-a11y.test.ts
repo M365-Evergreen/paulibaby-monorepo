@@ -57,20 +57,24 @@ describe('Tier 1 — Modular Chat & A11y Features F10–F11', () => {
 
       const starter = getStarterButtons(page).first();
       await pw.expect(starter).toBeVisible();
-      const promptText = (await starter.innerText()).trim();
       await starter.click();
 
       const main = page.locator('main');
       await pw.expect(main).toContainText('Starter response complete.', {
         timeout: STREAM_TIMEOUT_MS,
       });
-      if (promptText) {
-        await pw.expect(main).toContainText(promptText);
-      }
-      assert.ok(
-        mock.getWsFrames().some((f) => f.payload.type === 'cf_agent_use_chat_request'),
-        'Expected cf_agent_use_chat_request over mocked WebSocket',
-      );
+      const chatReq = mock
+        .getWsFrames()
+        .find((f) => f.payload.type === 'cf_agent_use_chat_request');
+      assert.ok(chatReq, 'Expected cf_agent_use_chat_request over mocked WebSocket');
+      const reqBody = ((chatReq.payload.init as { body?: string } | undefined)?.body ?? '');
+      const parsedBody = reqBody ? (JSON.parse(reqBody) as { messages?: Array<{ parts?: Array<{ text?: string }>; content?: string }> }) : {};
+      const sentUserText =
+        parsedBody.messages?.at(-1)?.parts?.find((p) => typeof p.text === 'string')?.text ??
+        parsedBody.messages?.at(-1)?.content ??
+        '';
+      assert.ok(sentUserText.trim().length > 0, 'Starter click must send non-empty user prompt');
+      await pw.expect(main).toContainText(sentUserText.trim());
       assertNoRuntimeErrors();
     });
   });
@@ -206,11 +210,9 @@ describe('Tier 1 — Modular Chat & A11y Features F10–F11', () => {
       await installAgentMock(page);
       await page.goto(server.url, { waitUntil: 'domcontentloaded' });
 
+      await pw.expect(getComposerInput(page)).toBeVisible();
       const liveRegion = getMessageLog(page);
-      assert.ok(
-        (await liveRegion.count()) > 0,
-        'Expected [role="log"], [aria-live="polite"], or [aria-live="assertive"] inside <main> for streaming announcements',
-      );
+      await pw.expect(liveRegion).toBeAttached();
       assertNoRuntimeErrors();
     });
   });

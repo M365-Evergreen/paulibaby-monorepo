@@ -3,10 +3,12 @@
   "private": true,
   "version": "0.0.0",
   "exports": {
-    "./ui": "./ui/src/components/index.ts",
+    "./ui": "./ui/src/index.ts",
     "./ui/*": "./ui/src/*",
-    "./navigation": "./Navigation/treeNav.json",
+    "./navigation": "./Navigation/index.ts",
     "./navigation/*": "./Navigation/*",
+    "./hooks": "./hooks/index.ts",
+    "./hooks/*": "./hooks/*",
     "./tsconfig": "./tsconfig/base.json",
     "./tsconfig/*": "./tsconfig/*"
   }

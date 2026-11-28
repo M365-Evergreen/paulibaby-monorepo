@@ -15,7 +15,9 @@ const DOCS_DIR = path.resolve(REPO_ROOT, 'docs');
 
 function readAllMarkdownDocs(): string {
   if (!fs.existsSync(DOCS_DIR)) return '';
-  const files = fs.readdirSync(DOCS_DIR).filter((f) => f.toLowerCase().endsWith('.md'));
+  const files = fs
+    .readdirSync(DOCS_DIR)
+    .filter((f) => f.toLowerCase().endsWith('.md') && f.toUpperCase() !== 'BRANCHING.MD');
   return files
     .map((f) => `--- ${f} ---\n${fs.readFileSync(path.join(DOCS_DIR, f), 'utf8')}`)
     .join('\n');

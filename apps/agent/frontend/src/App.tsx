@@ -63,8 +63,22 @@ function findItemById(
 
 function parseSessionFromPath(pathname: string): string | null {
   if (!pathname.startsWith('/c/')) return null;
-  const id = decodeURIComponent(pathname.slice(3)).trim();
-  return id.length > 0 ? id : null;
+  try {
+    const id = decodeURIComponent(pathname.slice(3)).trim();
+    return id.length > 0 ? id : null;
+  } catch {
+    return null;
+  }
+}
+
+let sessionCounter = 0;
+
+function createSessionId(): string {
+  sessionCounter += 1;
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return `session-${Date.now()}-${sessionCounter}-${crypto.randomUUID().slice(0, 8)}`;
+  }
+  return `session-${Date.now()}-${sessionCounter}`;
 }
 
 interface WorkspaceInspectorProps {
@@ -243,6 +257,7 @@ export default function App({
       } else {
         setActiveItemId(navItems[0]?.id ?? 'chat');
       }
+      setActiveMode('chat');
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -250,6 +265,7 @@ export default function App({
 
   const handleNavigate = (item: TreeNavigationItem) => {
     setActiveItemId(item.id);
+    setActiveMode('chat');
     if (item.href) {
       pushPath(item.href);
     }
@@ -257,7 +273,7 @@ export default function App({
   };
 
   const handleNewChat = () => {
-    const nextId = `session-${Date.now()}`;
+    const nextId = createSessionId();
     const nextTitle = `New thread (${conversations.length + 1})`;
     setConversations((prev) => [{ id: nextId, title: nextTitle }, ...prev]);
     setActiveSessionId(nextId);
@@ -296,61 +312,69 @@ export default function App({
     activeItemId === 'search' ||
     activeItemId === 'agents';
 
+  const handleModeChange = (mode: SidebarModeId) => {
+    setActiveMode(mode);
+    if (mode === 'workspace' && !isChatRoute) {
+      setActiveItemId('chat');
+      pushPath('/');
+    }
+  };
+
   const pageHeading =
-    activeMode === 'workspace'
+    activeMode === 'workspace' && isChatRoute
       ? 'Workspace'
       : activeItem?.label ?? 'Agent';
 
   const renderMainContent = () => {
-    if (activeMode === 'workspace' || isChatRoute) {
-      return (
-        <ChatErrorBoundary key={activeSessionId}>
-          <Suspense
-            fallback={
-              <div className={styles.loadingPane} role="status">
-                Loading agent session…
-              </div>
-            }
-          >
-            {useChatSession ? (
-              <InjectedSessionPane
-                sessionId={activeSessionId}
-                activeMode={activeMode}
-                activeItemLabel={activeItem?.label ?? 'Agent'}
-                conversationTitle={activeConversation?.title}
-                useChatSession={useChatSession}
-              />
-            ) : (
-              <DefaultSessionPane
-                sessionId={activeSessionId}
-                activeMode={activeMode}
-                activeItemLabel={activeItem?.label ?? 'Agent'}
-                conversationTitle={activeConversation?.title}
-              />
-            )}
-          </Suspense>
-        </ChatErrorBoundary>
-      );
-    }
-
     if (activeItemId === 'documents') {
       return (
         <Documents
           onOpenStorageInWorkspace={() => {
-            setActiveMode('workspace');
+            handleModeChange('workspace');
           }}
         />
       );
     }
 
+    if (!isChatRoute) {
+      return (
+        <section className={styles.routeSection} aria-label={`${pageHeading} view`}>
+          <h2 className={styles.sectionTitle}>{pageHeading} overview</h2>
+          <p className={styles.mutedText}>
+            Select Chat or Workspace mode in the sidebar to interact with the{' '}
+            <code>cf-ai-paulibaby</code> agent or inspect R2 workspace storage.
+          </p>
+        </section>
+      );
+    }
+
     return (
-      <section className={styles.routeSection} aria-label={`${pageHeading} view`}>
-        <h2 className={styles.sectionTitle}>{pageHeading} overview</h2>
-        <p className={styles.mutedText}>
-          Select Chat or Workspace mode in the sidebar to interact with the{' '}
-          <code>cf-ai-paulibaby</code> agent or inspect R2 workspace storage.
-        </p>
-      </section>
+      <ChatErrorBoundary key={activeSessionId}>
+        <Suspense
+          fallback={
+            <div className={styles.loadingPane} role="status">
+              Loading agent session…
+            </div>
+          }
+        >
+          {useChatSession ? (
+            <InjectedSessionPane
+              sessionId={activeSessionId}
+              activeMode={activeMode}
+              activeItemLabel={activeItem?.label ?? 'Agent'}
+              conversationTitle={activeConversation?.title}
+              useChatSession={useChatSession}
+            />
+          ) : (
+            <DefaultSessionPane
+              sessionId={activeSessionId}
+              activeMode={activeMode}
+              activeItemLabel={activeItem?.label ?? 'Agent'}
+              conversationTitle={activeConversation?.title}
+            />
+          )}
+        </Suspense>
+      </ChatErrorBoundary>
     );
   };
 
@@ -361,7 +385,7 @@ export default function App({
         collapsed={sidebarCollapsed}
         onToggleCollapse={setSidebarCollapsed}
         activeMode={activeMode}
-        onModeChange={setActiveMode}
+        onModeChange={handleModeChange}
         items={navItems}
         activeItemId={activeItemId}
         onNavigate={handleNavigate}

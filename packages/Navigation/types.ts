@@ -1,3 +1,5 @@
+import type React from 'react';
+
 export type NavigationItem = {
   id: string;
   label: string;
@@ -10,6 +12,5 @@ export type NavigationItem = {
 export type NavigationItems = NavigationItem[];
 
 export function loadNavigationItems(): NavigationItems {
-  // Implement the logic to load navigation items here
   return [];
 }

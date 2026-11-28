@@ -16,6 +16,7 @@ import {
   getModeSegments,
   getNavItems,
   getNewButton,
+  getSectionInteractiveItems,
   getStarterButtons,
   isSegmentActive,
 } from '../lib/selectors.ts';
@@ -57,11 +58,17 @@ describe('Tier 3 — Cross-Feature Pairwise Tests (T3-01..T3-08)', () => {
 
       await toggle.click();
       await pw.expect(toggle).toHaveAttribute('aria-expanded', 'false');
+      await pw.expect
+        .poll(async () => (await aside.boundingBox())?.width ?? 999)
+        .toBeLessThanOrEqual(76);
       const railBox = await aside.boundingBox();
       assert.ok(railBox && railBox.width >= 48 && railBox.width <= 76, `Expected rail width 48-76px, got ${railBox?.width}`);
 
       await toggle.click();
       await pw.expect(toggle).toHaveAttribute('aria-expanded', 'true');
+      await pw.expect
+        .poll(async () => (await aside.boundingBox())?.width ?? 0)
+        .toBeGreaterThanOrEqual(220);
       const restoredBox = await aside.boundingBox();
       assert.ok(restoredBox && restoredBox.width >= 220, 'Sidebar must restore expanded width');
       assert.equal(await headerButtons.count(), initialCount, 'Header quick-action buttons must restore on expand');
@@ -127,7 +134,7 @@ describe('Tier 3 — Cross-Feature Pairwise Tests (T3-01..T3-08)', () => {
 
   it('T3-04 (F4 + F10): selecting different Recent items loads distinct conversation histories into MessageList', async () => {
     await withIsolatedPage(browser, async ({ page, assertNoRuntimeErrors }) => {
-      await installAgentMock(page, {
+      const mock = await installAgentMock(page, {
         conversations: {
           default: [
             { id: 'd1', role: 'assistant', parts: [{ type: 'text', text: 'Default thread' }] },
@@ -136,18 +143,51 @@ describe('Tier 3 — Cross-Feature Pairwise Tests (T3-01..T3-08)', () => {
       });
       await page.goto(server.url, { waitUntil: 'domcontentloaded' });
 
+      await pw.expect(getMain(page)).toContainText('Default thread', { timeout: STREAM_TIMEOUT_MS });
+
       const aside = getAside(page);
       const recentHeading = aside.getByText(/^Recent$/i).first();
       await pw.expect(recentHeading).toBeVisible();
-      const recentButtons = recentHeading
-        .locator('xpath=following-sibling::*[1]//button | xpath=following-sibling::*[1]//a | xpath=ancestor::section[1]//button | xpath=ancestor::section[1]//a');
+      const recentButtons = getSectionInteractiveItems(recentHeading);
       const count = await recentButtons.count();
       assert.ok(count >= 2, `Expected >= 2 Recent items, found ${count}`);
 
-      await recentButtons.nth(0).click();
-      await pw.expect(getComposerInput(page)).toBeVisible();
+      const extractAgentPaths = () => {
+        const paths: string[] = [];
+        for (const req of mock.getHttpRequests()) {
+          const match = /\/agents\/[^/]+\/([^/?#]+)/.exec(req.url);
+          if (match) paths.push(match[1]);
+        }
+        for (const frame of mock.getWsFrames()) {
+          if (frame.agentName) paths.push(frame.agentName);
+        }
+        return paths;
+      };
+
       await recentButtons.nth(1).click();
       await pw.expect(getComposerInput(page)).toBeVisible();
+      await pw.expect(getMain(page)).not.toContainText('Default thread', {
+        timeout: STREAM_TIMEOUT_MS,
+      });
+      const afterSecondItem = (await getMain(page).innerText()).trim();
+      const reqsAfterSecond = extractAgentPaths();
+
+      await recentButtons.nth(0).click();
+      await pw.expect(getComposerInput(page)).toBeVisible();
+      await pw.expect
+        .poll(
+          async () => {
+            const afterFirstItem = (await getMain(page).innerText()).trim();
+            const reqsAfterFirst = extractAgentPaths();
+            return (
+              afterFirstItem !== afterSecondItem ||
+              (reqsAfterFirst.length > reqsAfterSecond.length &&
+                reqsAfterFirst[reqsAfterFirst.length - 1] !== reqsAfterSecond[reqsAfterSecond.length - 1])
+            );
+          },
+          { timeout: STREAM_TIMEOUT_MS },
+        )
+        .toBe(true);
       assertNoRuntimeErrors();
     });
   });
@@ -169,6 +209,9 @@ describe('Tier 3 — Cross-Feature Pairwise Tests (T3-01..T3-08)', () => {
         assert.ok(Math.abs(expFooter.y + expFooter.height - (expAside.y + expAside.height)) <= 4);
 
         await getCollapseToggle(page).click();
+        await pw.expect
+          .poll(async () => (await aside.boundingBox())?.width ?? 999)
+          .toBeLessThanOrEqual(80);
         const colAside = await aside.boundingBox();
         const colFooter = await footer.boundingBox();
         assert.ok(colAside && colFooter);

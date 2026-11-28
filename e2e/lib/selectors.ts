@@ -13,7 +13,11 @@ export function getCollapseToggle(page: Page): Locator {
 }
 
 export function getModeContainer(page: Page): Locator {
-  return getAside(page).locator('[role="tablist"], [role="radiogroup"]').first();
+  return getAside(page)
+    .locator(
+      '[role="tablist"], [role="radiogroup"], [role="group"]:has(button[aria-pressed]), :is(div, section):has(> button[aria-pressed] ~ button[aria-pressed])',
+    )
+    .first();
 }
 
 export function getModeSegments(page: Page): Locator {
@@ -59,7 +63,35 @@ export function getMessageLog(page: Page): Locator {
 }
 
 export function getStarterButtons(page: Page): Locator {
-  return getMain(page).locator('button:not([type="submit"])');
+  return getMain(page)
+    .locator(
+      'button:not(form button):not([type="submit"]):not([aria-label*="sidebar" i]):not([aria-label*="menu" i]):not([aria-label*="stop" i]):not([aria-label*="send" i]):not([aria-label*="clear" i])',
+    )
+    .filter({
+      hasNotText:
+        /^\s*(send|stop|cancel|clear(\s+chat)?|menu|toggle\s+sidebar|open\s+sidebar|close\s+sidebar)\s*$/i,
+    });
+}
+
+export function getSectionInteractiveItems(heading: Locator): Locator {
+  return heading
+    .locator(
+      'xpath=following-sibling::*[1]/descendant-or-self::button | following-sibling::*[1]/descendant-or-self::a | parent::*[not(self::section) and not(self::aside) and count(.//button | .//a) = 0]/following-sibling::*[1]/descendant-or-self::button | parent::*[not(self::section) and not(self::aside) and count(.//button | .//a) = 0]/following-sibling::*[1]/descendant-or-self::a | ancestor::section[1]//button[not(@aria-expanded)] | ancestor::section[1]//a | ancestor::div[1][count(.//h1 | .//h2 | .//h3 | .//h4 | .//h5 | .//h6) <= 1 and count(.//ul) <= 1 and count(./div) <= 1]//button[not(@aria-expanded)] | ancestor::div[1][count(.//h1 | .//h2 | .//h3 | .//h4 | .//h5 | .//h6) <= 1 and count(.//ul) <= 1 and count(./div) <= 1]//a',
+    )
+    .filter({
+      hasNotText: /^\s*(pinned|projects|recent)\s*$/i,
+    });
+}
+
+export async function isNavItemActive(item: Locator): Promise<boolean> {
+  const ariaCurrent = await item.getAttribute('aria-current', { timeout: 250 }).catch(() => null);
+  if (ariaCurrent === 'page') return true;
+  const treeItem = item.locator('xpath=ancestor-or-self::*[@role="treeitem"][1]');
+  if ((await treeItem.count()) === 0) return false;
+  const treeItemSelected = await treeItem
+    .getAttribute('aria-selected', { timeout: 250 })
+    .catch(() => null);
+  return treeItemSelected === 'true';
 }
 
 export async function isSegmentActive(seg: Locator): Promise<boolean> {

@@ -290,35 +290,39 @@ export const Sidebar: FC<SidebarProps> = ({
       </div>
 
       {/* F2: Segmented Mode Switcher */}
-      {!isCollapsed && modes.length > 0 && (
-        <div className={styles.modeWrap}>
-          <div
-            role="radiogroup"
-            aria-label="Workspace mode"
-            className={styles.modeSwitcher}
-          >
-            {modes.map((mode, index) => {
-              const isSelected = currentMode === mode.id;
-              return (
-                <button
-                  key={mode.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={isSelected}
-                  tabIndex={isSelected ? 0 : -1}
-                  className={[styles.modeButton, isSelected ? styles.modeButtonActive : '']
-                    .filter(Boolean)
-                    .join(' ')}
-                  onClick={() => handleModeSelect(mode.id)}
-                  onKeyDown={(event) => handleModeKeyDown(event, index)}
-                >
-                  {mode.label}
-                </button>
-              );
-            })}
+      {!isCollapsed && modes.length > 0 && (() => {
+        const hasMatchingMode = modes.some((mode) => mode.id === currentMode);
+        return (
+          <div className={styles.modeWrap}>
+            <div
+              role="radiogroup"
+              aria-label="Workspace mode"
+              className={styles.modeSwitcher}
+            >
+              {modes.map((mode, index) => {
+                const isSelected = currentMode === mode.id;
+                const isTabbable = isSelected || (!hasMatchingMode && index === 0);
+                return (
+                  <button
+                    key={mode.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={isSelected}
+                    tabIndex={isTabbable ? 0 : -1}
+                    className={[styles.modeButton, isSelected ? styles.modeButtonActive : '']
+                      .filter(Boolean)
+                      .join(' ')}
+                    onClick={() => handleModeSelect(mode.id)}
+                    onKeyDown={(event) => handleModeKeyDown(event, index)}
+                  >
+                    {mode.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
       {/* F3: Highlighted + New Action */}
       <div className={styles.newActionWrap}>

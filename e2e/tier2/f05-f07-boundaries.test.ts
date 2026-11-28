@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
 import type { Browser } from '@playwright/test';
 import { installAgentMock } from '../lib/agent-mock.ts';
+import { normalizeCssColor } from '../lib/a11y.ts';
 import { REPO_ROOT } from '../lib/env.ts';
 import { launchBrowser, pw, withIsolatedPage } from '../lib/playwright.ts';
 import {
@@ -260,6 +261,9 @@ describe('Tier 2 — Boundary & Negative Cases F5–F7', () => {
 
       await page.setViewportSize({ width: 1280, height: 800 });
       await pw.expect(toggle).toHaveAttribute('aria-expanded', 'false');
+      await pw.expect
+        .poll(async () => (await getAside(page).boundingBox())?.width ?? 999)
+        .toBeLessThanOrEqual(76);
       const box = await getAside(page).boundingBox();
       assert.ok(box && box.width <= 76, `Expected rail width <= 76px after resize, got ${box?.width}`);
       assertNoRuntimeErrors();
@@ -311,13 +315,13 @@ describe('Tier 2 — Boundary & Negative Cases F5–F7', () => {
         };
       });
 
-      assert.equal(vars.bgPrimary, '#ffffff');
-      assert.equal(vars.bgSurface, '#ededed');
-      assert.equal(vars.bgSidebar, '#fafafa');
-      assert.equal(vars.textPrimary, '#242424');
-      assert.equal(vars.textSecondary, '#656565');
-      assert.equal(vars.border, '#e6e6e6');
-      assert.equal(vars.focusRing, '#2563eb');
+      assert.equal(normalizeCssColor(vars.bgPrimary), '#ffffff');
+      assert.equal(normalizeCssColor(vars.bgSurface), '#ededed');
+      assert.equal(normalizeCssColor(vars.bgSidebar), '#fafafa');
+      assert.equal(normalizeCssColor(vars.textPrimary), '#242424');
+      assert.equal(normalizeCssColor(vars.textSecondary), '#656565');
+      assert.equal(normalizeCssColor(vars.border), '#e6e6e6');
+      assert.equal(normalizeCssColor(vars.focusRing), '#2563eb');
       assertNoRuntimeErrors();
     });
   });

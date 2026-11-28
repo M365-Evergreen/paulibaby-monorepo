@@ -1,2 +1,2 @@
-export { default as TabsLis } from './TabsList';
-export type { TabsLisProps } from './component.types';
+export { TabsList, default } from './TabsList';
+export type { TabsListProps } from './component.types';

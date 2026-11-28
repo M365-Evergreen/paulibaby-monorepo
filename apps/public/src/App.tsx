@@ -1,5 +1,10 @@
 import React from 'react';
+import { AppShell } from '@paulibaby/ui';
 
 export default function App() {
-  return <div>Hello, world!</div>;
+  return (
+    <AppShell title="Public Home">
+      <p>Minimal React + Vite + CSS Modules app at /</p>
+    </AppShell>
+  );
 }
