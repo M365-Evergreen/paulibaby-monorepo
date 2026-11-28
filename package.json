@@ -10,6 +10,7 @@
     "dev:tools": "pnpm --filter @paulibaby/tools dev",
     "dev:publisher": "pnpm --filter @paulibaby/publisher dev",
     "dev:agent": "pnpm --filter @paulibaby/agent dev",
+    "dev:admin": "pnpm --filter @paulibaby/admin dev",
     "create:component": "node scripts/create-component.js"
   },
   "devDependencies": {

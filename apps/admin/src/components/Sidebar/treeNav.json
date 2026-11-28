@@ -1,0 +1,12 @@
+{
+  "items": [
+    {
+      "id": "chat",
+      "label": "Chat",
+      "hidden": false,
+      "icon": "message-square",
+      "href": "/",
+      "children": []
+    }
+  ]
+}
