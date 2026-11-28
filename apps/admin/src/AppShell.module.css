@@ -1,4 +1,6 @@
 @import '@paulibaby/ui/tokens.css';
+/* Form builder theme variables (--fb-*), used by @paulibaby/ui form-builder */
+@import '@paulibaby/ui/builders/form-builder/src/styles/variables.css';
 
 .appShell {
   display: flex;

@@ -7,6 +7,8 @@
     "./builders/*": "./builders/*",
     "./ui": "./ui/src/index.ts",
     "./ui/*": "./ui/src/*",
+    "./theme-designer": "./theme-designer/src/index.ts",
+    "./theme-designer/*": "./theme-designer/src/*",
     "./navigation": "./Navigation/index.ts",
     "./navigation/*": "./Navigation/*",
     "./hooks": "./hooks/index.ts",
