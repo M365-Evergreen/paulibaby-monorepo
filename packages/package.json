@@ -3,6 +3,8 @@
   "private": true,
   "version": "0.0.0",
   "exports": {
+    "./builders": "./builders/index.ts",
+    "./builders/*": "./builders/*",
     "./ui": "./ui/src/index.ts",
     "./ui/*": "./ui/src/*",
     "./navigation": "./Navigation/index.ts",

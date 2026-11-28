@@ -1,0 +1,67 @@
+/**
+ * Base Field Styles
+ */
+
+.fieldWrapper {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.fieldContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fb-space-1);
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--fb-space-1);
+  font-size: var(--fb-font-size-sm);
+  font-weight: var(--fb-font-weight-medium);
+  color: var(--fb-color-text);
+}
+
+.required {
+  color: var(--fb-color-error);
+  font-size: var(--fb-font-size-base);
+  line-height: 1;
+}
+
+.fieldInput {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.hasError {
+  /* Error state handled by individual input components */
+}
+
+.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.readOnly {
+  background-color: var(--fb-color-surface);
+}
+
+.helpText {
+  font-size: var(--fb-font-size-xs);
+  color: var(--fb-color-text-muted);
+  line-height: var(--fb-line-height-normal);
+}
+
+.errorText {
+  font-size: var(--fb-font-size-xs);
+  color: var(--fb-color-error);
+  display: flex;
+  align-items: center;
+  gap: var(--fb-space-1);
+}
+
+.errorText::before {
+  content: '⚠';
+  font-size: var(--fb-font-size-xs);
+  flex-shrink: 0;
+}

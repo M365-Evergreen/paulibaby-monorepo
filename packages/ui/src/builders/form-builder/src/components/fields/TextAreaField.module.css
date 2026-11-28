@@ -1,0 +1,55 @@
+/**
+ * TextArea Field Styles
+ */
+
+.textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: var(--fb-space-3) var(--fb-space-4);
+  font-size: var(--fb-font-size-base);
+  font-family: var(--fb-font-family);
+  line-height: var(--fb-line-height-normal);
+  color: var(--fb-color-text);
+  background-color: var(--fb-color-background);
+  border: 1px solid var(--fb-color-border);
+  border-radius: var(--fb-radius-md);
+  resize: vertical;
+  transition: border-color var(--fb-transition-fast), box-shadow var(--fb-transition-fast);
+  box-sizing: border-box;
+}
+
+.textarea:hover:not(:disabled):not([readonly]) {
+  border-color: var(--fb-color-border-hover);
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: var(--fb-color-border-focus);
+  box-shadow: var(--fb-focus-ring);
+}
+
+.textarea::placeholder {
+  color: var(--fb-color-text-muted);
+}
+
+.textarea:disabled,
+.textarea[readonly] {
+  background-color: var(--fb-color-surface);
+  color: var(--fb-color-text-secondary);
+  cursor: not-allowed;
+}
+
+.hasError .textarea {
+  border-color: var(--fb-color-error);
+}
+
+.hasError .textarea:focus {
+  box-shadow: var(--fb-focus-ring-error);
+}
+
+.charCount {
+  font-size: var(--fb-font-size-xs);
+  color: var(--fb-color-text-muted);
+  text-align: right;
+  margin-top: var(--fb-space-1);
+}

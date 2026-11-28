@@ -1,0 +1,261 @@
+/**
+ * Field Config Panel Styles
+ */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: var(--fb-config-panel-width);
+  background-color: var(--fb-color-surface);
+  border-left: 1px solid var(--fb-color-border);
+  overflow-y: auto;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: var(--fb-space-4);
+  border-bottom: 1px solid var(--fb-color-border);
+}
+
+.fieldInfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fb-space-1);
+  min-width: 0;
+}
+
+.fieldTypeBadge {
+  display: inline-block;
+  padding: var(--fb-space-1) var(--fb-space-2);
+  font-size: var(--fb-font-size-xs);
+  font-weight: var(--fb-font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--fb-color-primary);
+  background-color: var(--fb-color-primary-light);
+  border-radius: var(--fb-radius-full);
+  width: fit-content;
+}
+
+.fieldTitle {
+  font-size: var(--fb-font-size-lg);
+  font-weight: var(--fb-font-weight-semibold);
+  color: var(--fb-color-text);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.closeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  font-size: var(--fb-font-size-sm);
+  color: var(--fb-color-text-muted);
+  background-color: transparent;
+  border: none;
+  border-radius: var(--fb-radius-sm);
+  cursor: pointer;
+  transition: all var(--fb-transition-fast);
+  flex-shrink: 0;
+}
+
+.closeButton:hover {
+  color: var(--fb-color-text);
+  background-color: var(--fb-color-background);
+}
+
+.tabs {
+  display: flex;
+  gap: var(--fb-space-1);
+  padding: 0 var(--fb-space-4);
+  border-bottom: 1px solid var(--fb-color-border);
+  overflow-x: auto;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: var(--fb-space-2);
+  padding: var(--fb-space-2) var(--fb-space-3);
+  font-size: var(--fb-font-size-sm);
+  font-weight: var(--fb-font-weight-medium);
+  color: var(--fb-color-text-muted);
+  background-color: transparent;
+  border: none;
+  border-radius: var(--fb-radius-md) var(--fb-radius-md) 0 0;
+  cursor: pointer;
+  transition: all var(--fb-transition-fast);
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.tab:hover {
+  color: var(--fb-color-text);
+  background-color: var(--fb-color-background);
+}
+
+.tab.active {
+  color: var(--fb-color-primary);
+  background-color: var(--fb-color-background);
+  border-bottom-color: var(--fb-color-primary);
+}
+
+.tabIcon {
+  font-size: var(--fb-font-size-base);
+}
+
+.tabLabel {
+  display: none;
+}
+
+@media (min-width: 400px) {
+  .tabLabel {
+    display: inline;
+  }
+}
+
+.content {
+  flex: 1;
+  padding: var(--fb-space-4);
+}
+
+.tabPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fb-space-4);
+  animation: fbFadeIn var(--fb-transition-fast);
+}
+
+@keyframes fbFadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fb-space-1);
+}
+
+.fieldLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--fb-space-1);
+  font-size: var(--fb-font-size-sm);
+  font-weight: var(--fb-font-weight-medium);
+  color: var(--fb-color-text);
+}
+
+.required {
+  color: var(--fb-color-error);
+  font-size: var(--fb-font-size-base);
+  line-height: 1;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  padding: var(--fb-space-2) var(--fb-space-3);
+  font-size: var(--fb-font-size-sm);
+  font-family: var(--fb-font-family);
+  color: var(--fb-color-text);
+  background-color: var(--fb-color-background);
+  border: 1px solid var(--fb-color-border);
+  border-radius: var(--fb-radius-sm);
+  transition: border-color var(--fb-transition-fast), box-shadow var(--fb-transition-fast);
+  box-sizing: border-box;
+}
+
+.input:hover,
+.select:hover,
+.textarea:hover {
+  border-color: var(--fb-color-border-hover);
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--fb-color-border-focus);
+  box-shadow: var(--fb-focus-ring);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 80px;
+  font-family: inherit;
+}
+
+.fieldHelp {
+  font-size: var(--fb-font-size-xs);
+  color: var(--fb-color-text-muted);
+  margin: 0;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--fb-space-2);
+  cursor: pointer;
+  padding: var(--fb-space-1) 0;
+}
+
+.checkboxLabel input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--fb-color-primary);
+}
+
+.checkboxText {
+  font-size: var(--fb-font-size-sm);
+  color: var(--fb-color-text);
+}
+
+.comingSoon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--fb-space-8);
+  color: var(--fb-color-text-muted);
+  text-align: center;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: var(--fb-space-6);
+  text-align: center;
+  color: var(--fb-color-text-muted);
+}
+
+.emptyIcon {
+  font-size: 3rem;
+  margin-bottom: var(--fb-space-4);
+  opacity: 0.5;
+}
+
+.emptyTitle {
+  font-size: var(--fb-font-size-lg);
+  font-weight: var(--fb-font-weight-semibold);
+  color: var(--fb-color-text);
+  margin: 0 0 var(--fb-space-2);
+}
+
+.emptyText {
+  font-size: var(--fb-font-size-base);
+  margin: 0;
+  max-width: 280px;
+}

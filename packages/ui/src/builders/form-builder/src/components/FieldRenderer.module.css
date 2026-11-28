@@ -1,0 +1,156 @@
+/**
+ * Field Renderer Styles
+ */
+
+.fieldWrapper {
+  position: relative;
+  margin: var(--fb-space-3) var(--fb-space-4);
+  padding: var(--fb-space-2);
+  background-color: var(--fb-color-surface);
+  border: 1px solid var(--fb-color-border);
+  border-radius: var(--fb-radius-md);
+  transition: all var(--fb-transition-fast);
+}
+
+.fieldWrapper:hover {
+  border-color: var(--fb-color-border-hover);
+  box-shadow: var(--fb-shadow-sm);
+}
+
+.fieldWrapper.selected {
+  border-color: var(--fb-color-primary);
+  box-shadow: var(--fb-focus-ring);
+  background-color: var(--fb-color-primary-light);
+}
+
+.fieldWrapper.preview {
+  cursor: default;
+}
+
+.fieldWrapper.preview:hover {
+  border-color: var(--fb-color-border);
+  box-shadow: none;
+  background-color: var(--fb-color-surface);
+}
+
+.dragHandle {
+  position: absolute;
+  top: var(--fb-space-2);
+  left: var(--fb-space-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--fb-color-text-muted);
+  font-size: var(--fb-font-size-lg);
+  cursor: grab;
+  opacity: 0;
+  border-radius: var(--fb-radius-sm);
+  transition: all var(--fb-transition-fast);
+  z-index: 1;
+}
+
+.fieldWrapper:hover .dragHandle,
+.fieldWrapper.selected .dragHandle {
+  opacity: 1;
+}
+
+.dragHandle:active {
+  cursor: grabbing;
+  background-color: var(--fb-color-primary);
+  color: var(--fb-color-text-inverse);
+}
+
+.fieldContent {
+  position: relative;
+  z-index: 0;
+}
+
+.fieldActions {
+  position: absolute;
+  top: var(--fb-space-2);
+  right: var(--fb-space-2);
+  display: flex;
+  gap: var(--fb-space-1);
+  opacity: 0;
+  transition: opacity var(--fb-transition-fast);
+  z-index: 2;
+}
+
+.fieldWrapper:hover .fieldActions,
+.fieldWrapper.selected .fieldActions {
+  opacity: 1;
+}
+
+.actionButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  font-size: var(--fb-font-size-sm);
+  color: var(--fb-color-text-muted);
+  background-color: var(--fb-color-background);
+  border: 1px solid var(--fb-color-border);
+  border-radius: var(--fb-radius-sm);
+  cursor: pointer;
+  transition: all var(--fb-transition-fast);
+}
+
+.actionButton:hover {
+  color: var(--fb-color-text);
+  border-color: var(--fb-color-border-hover);
+  background-color: var(--fb-color-surface);
+}
+
+.removeButton:hover {
+  color: var(--fb-color-error);
+  border-color: var(--fb-color-error);
+  background-color: var(--fb-color-error-light);
+}
+
+.duplicateButton:hover {
+  color: var(--fb-color-primary);
+  border-color: var(--fb-color-primary);
+  background-color: var(--fb-color-primary-light);
+}
+
+.selectionIndicator {
+  position: absolute;
+  inset: -2px;
+  border: 2px solid var(--fb-color-primary);
+  border-radius: calc(var(--fb-radius-md) + 2px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.unknown {
+  background-color: var(--fb-color-error-light);
+  border-color: var(--fb-color-error);
+}
+
+.unknownContent {
+  display: flex;
+  align-items: center;
+  gap: var(--fb-space-3);
+  padding: var(--fb-space-3);
+}
+
+.unknownIcon {
+  font-size: 1.5rem;
+}
+
+.unknownLabel {
+  font-size: var(--fb-font-size-sm);
+  color: var(--fb-color-error);
+  font-weight: var(--fb-font-weight-medium);
+}
+
+/* Focus styles for keyboard navigation */
+.fieldWrapper:focus-visible {
+  outline: none;
+  box-shadow: var(--fb-focus-ring);
+  border-color: var(--fb-color-border-focus);
+}

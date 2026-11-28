@@ -1,0 +1,53 @@
+/**
+ * Select Field Styles
+ */
+
+.select {
+  width: 100%;
+  padding: var(--fb-space-3) var(--fb-space-4);
+  font-size: var(--fb-font-size-base);
+  font-family: var(--fb-font-family);
+  line-height: var(--fb-line-height-normal);
+  color: var(--fb-color-text);
+  background-color: var(--fb-color-background);
+  border: 1px solid var(--fb-color-border);
+  border-radius: var(--fb-radius-md);
+  cursor: pointer;
+  transition: border-color var(--fb-transition-fast), box-shadow var(--fb-transition-fast);
+  box-sizing: border-box;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--fb-space-3) center;
+  padding-right: var(--fb-space-10);
+}
+
+.select:hover:not(:disabled) {
+  border-color: var(--fb-color-border-hover);
+}
+
+.select:focus {
+  outline: none;
+  border-color: var(--fb-color-border-focus);
+  box-shadow: var(--fb-focus-ring);
+}
+
+.select:disabled {
+  background-color: var(--fb-color-surface);
+  color: var(--fb-color-text-secondary);
+  cursor: not-allowed;
+}
+
+.hasError .select {
+  border-color: var(--fb-color-error);
+}
+
+.hasError .select:focus {
+  box-shadow: var(--fb-focus-ring-error);
+}
+
+.multiHint {
+  font-size: var(--fb-font-size-xs);
+  color: var(--fb-color-text-muted);
+  margin-top: var(--fb-space-1);
+}

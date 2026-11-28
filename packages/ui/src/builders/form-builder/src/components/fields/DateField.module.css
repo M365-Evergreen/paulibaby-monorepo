@@ -1,0 +1,63 @@
+/**
+ * Date Field Styles
+ */
+
+.input {
+  width: 100%;
+  padding: var(--fb-space-3) var(--fb-space-4);
+  font-size: var(--fb-font-size-base);
+  font-family: var(--fb-font-family);
+  line-height: var(--fb-line-height-normal);
+  color: var(--fb-color-text);
+  background-color: var(--fb-color-background);
+  border: 1px solid var(--fb-color-border);
+  border-radius: var(--fb-radius-md);
+  transition: border-color var(--fb-transition-fast), box-shadow var(--fb-transition-fast);
+  box-sizing: border-box;
+}
+
+.input:hover:not(:disabled):not([readonly]) {
+  border-color: var(--fb-color-border-hover);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--fb-color-border-focus);
+  box-shadow: var(--fb-focus-ring);
+}
+
+.input::placeholder {
+  color: var(--fb-color-text-muted);
+}
+
+.input:disabled,
+.input[readonly] {
+  background-color: var(--fb-color-surface);
+  color: var(--fb-color-text-secondary);
+  cursor: not-allowed;
+}
+
+.hasError .input {
+  border-color: var(--fb-color-error);
+}
+
+.hasError .input:focus {
+  box-shadow: var(--fb-focus-ring-error);
+}
+
+/* Calendar picker styling */
+.input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  filter: invert(0.5);
+  transition: filter var(--fb-transition-fast);
+}
+
+.input::-webkit-calendar-picker-indicator:hover {
+  filter: invert(0);
+}
+
+.input:disabled::-webkit-calendar-picker-indicator,
+.input[readonly]::-webkit-calendar-picker-indicator {
+  cursor: not-allowed;
+  opacity: 0.5;
+}

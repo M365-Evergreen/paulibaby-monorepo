@@ -1,0 +1,129 @@
+/**
+ * Form Canvas Styles
+ */
+
+.canvas {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: var(--fb-canvas-min-width);
+  background-color: var(--fb-color-background);
+  overflow-y: auto;
+  position: relative;
+}
+
+.canvas.dragOver {
+  background-color: var(--fb-color-primary-light);
+}
+
+.canvas.cannotDrop {
+  opacity: 0.7;
+}
+
+.canvas.preview {
+  /* Preview mode styling */
+}
+
+.fieldItem {
+  transition: transform 200ms ease, opacity 200ms ease;
+}
+
+.fieldItem.dragging {
+  box-shadow: var(--fb-shadow-lg);
+  z-index: var(--fb-z-dropdown);
+}
+
+.emptyState {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--fb-space-8);
+  text-align: center;
+  color: var(--fb-color-text-muted);
+  border: 2px dashed var(--fb-color-border);
+  border-radius: var(--fb-radius-lg);
+  margin: var(--fb-space-6);
+  transition: all var(--fb-transition-fast);
+}
+
+.canvas.dragOver .emptyState {
+  border-color: var(--fb-color-primary);
+  background-color: var(--fb-color-primary-light);
+  color: var(--fb-color-primary);
+}
+
+.emptyIcon {
+  font-size: 4rem;
+  margin-bottom: var(--fb-space-4);
+  opacity: 0.5;
+}
+
+.emptyTitle {
+  font-size: var(--fb-font-size-xl);
+  font-weight: var(--fb-font-weight-semibold);
+  color: var(--fb-color-text);
+  margin: 0 0 var(--fb-space-2);
+}
+
+.emptyText {
+  font-size: var(--fb-font-size-base);
+  margin: 0 0 var(--fb-space-4);
+  max-width: 300px;
+}
+
+.dropHint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fb-space-2);
+  padding: var(--fb-space-2) var(--fb-space-4);
+  font-size: var(--fb-font-size-sm);
+  font-weight: var(--fb-font-weight-medium);
+  color: var(--fb-color-primary);
+  background-color: var(--fb-color-primary-light);
+  border-radius: var(--fb-radius-full);
+  animation: fbPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes fbPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.dropIndicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--fb-space-3);
+  margin: var(--fb-space-2) var(--fb-space-6);
+  border-radius: var(--fb-radius-md);
+  background-color: transparent;
+  transition: all var(--fb-transition-fast);
+}
+
+.canvas.dragOver .dropIndicator {
+  background-color: var(--fb-color-primary-light);
+}
+
+.dropLine {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--fb-color-primary),
+    transparent
+  );
+  border-radius: 1px;
+}
+
+.dropLabel {
+  padding: 0 var(--fb-space-4);
+  font-size: var(--fb-font-size-xs);
+  font-weight: var(--fb-font-weight-medium);
+  color: var(--fb-color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}

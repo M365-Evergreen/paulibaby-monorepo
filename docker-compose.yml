@@ -1,0 +1,60 @@
+services:
+  public:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP: public
+    ports:
+      - "${PUBLIC_PORT:-8081}:80"
+    restart: unless-stopped
+
+  tools:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP: tools
+    ports:
+      - "${TOOLS_PORT:-8082}:80"
+    restart: unless-stopped
+
+  publisher:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP: publisher
+    ports:
+      - "${PUBLISHER_PORT:-8083}:80"
+    restart: unless-stopped
+
+  builder:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP: builder
+    ports:
+      - "${BUILDER_PORT:-8084}:80"
+    restart: unless-stopped
+
+  agent-ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP: agent
+    ports:
+      - "${AGENT_UI_PORT:-8085}:80"
+    restart: unless-stopped
+
+  admin-ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP: admin
+    ports:
+      - "${ADMIN_UI_PORT:-8086}:80"
+    restart: unless-stopped

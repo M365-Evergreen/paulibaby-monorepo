@@ -1,0 +1,181 @@
+/**
+ * File Upload Field Styles
+ */
+
+.dropZone {
+  position: relative;
+  border: 2px dashed var(--fb-color-border);
+  border-radius: var(--fb-radius-md);
+  padding: var(--fb-space-6);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--fb-transition-fast);
+  background-color: var(--fb-color-surface);
+}
+
+.dropZone:hover:not(.disabled) {
+  border-color: var(--fb-color-primary);
+  background-color: var(--fb-color-primary-light);
+}
+
+.dropZone.dragging {
+  border-color: var(--fb-color-primary);
+  background-color: var(--fb-color-primary-light);
+  transform: scale(1.01);
+}
+
+.dropZone.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.dropZone.hasFiles {
+  padding: var(--fb-space-3);
+  text-align: left;
+}
+
+.fileInput {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--fb-space-2);
+}
+
+.icon {
+  font-size: 3rem;
+  opacity: 0.6;
+}
+
+.text {
+  font-size: var(--fb-font-size-base);
+  color: var(--fb-color-text);
+  margin: 0;
+}
+
+.acceptedTypes {
+  font-size: var(--fb-font-size-sm);
+  color: var(--fb-color-text-muted);
+  margin: 0;
+}
+
+.maxSize {
+  font-size: var(--fb-font-size-xs);
+  color: var(--fb-color-text-muted);
+  margin: 0;
+}
+
+.fileList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fb-space-2);
+}
+
+.fileItem {
+  display: flex;
+  align-items: center;
+  gap: var(--fb-space-3);
+  padding: var(--fb-space-2) var(--fb-space-3);
+  background-color: var(--fb-color-background);
+  border: 1px solid var(--fb-color-border);
+  border-radius: var(--fb-radius-sm);
+}
+
+.fileIcon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.fileInfo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.fileName {
+  font-size: var(--fb-font-size-sm);
+  font-weight: var(--fb-font-weight-medium);
+  color: var(--fb-color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fileSize {
+  font-size: var(--fb-font-size-xs);
+  color: var(--fb-color-text-muted);
+}
+
+.removeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--fb-radius-sm);
+  background-color: transparent;
+  color: var(--fb-color-text-muted);
+  font-size: var(--fb-font-size-sm);
+  font-weight: var(--fb-font-weight-bold);
+  transition: all var(--fb-transition-fast);
+  flex-shrink: 0;
+}
+
+.removeButton:hover:not(:disabled) {
+  background-color: var(--fb-color-error-light);
+  color: var(--fb-color-error);
+}
+
+.removeButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.addMoreButton,
+.clearButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fb-space-1);
+  padding: var(--fb-space-2) var(--fb-space-3);
+  font-size: var(--fb-font-size-sm);
+  font-weight: var(--fb-font-weight-medium);
+  color: var(--fb-color-primary);
+  background-color: var(--fb-color-primary-light);
+  border: none;
+  border-radius: var(--fb-radius-sm);
+  cursor: pointer;
+  transition: all var(--fb-transition-fast);
+  margin-top: var(--fb-space-2);
+}
+
+.addMoreButton:hover:not(:disabled),
+.clearButton:hover:not(:disabled) {
+  background-color: var(--fb-color-primary);
+  color: var(--fb-color-text-inverse);
+}
+
+.addMoreButton:disabled,
+.clearButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.clearButton {
+  color: var(--fb-color-error);
+  background-color: var(--fb-color-error-light);
+}
+
+.clearButton:hover:not(:disabled) {
+  background-color: var(--fb-color-error);
+  color: var(--fb-color-text-inverse);
+}

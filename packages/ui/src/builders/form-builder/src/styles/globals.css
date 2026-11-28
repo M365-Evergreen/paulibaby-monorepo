@@ -1,0 +1,199 @@
+/**
+ * Global styles for Form Builder
+ * Includes CSS variables and base resets
+ */
+
+@import './variables.css';
+
+/* CSS Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--fb-font-family);
+  font-size: var(--fb-font-size-base);
+  line-height: var(--fb-line-height-normal);
+  color: var(--fb-color-text);
+  background-color: var(--fb-color-background);
+}
+
+/* Focus visible for keyboard navigation */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--fb-focus-ring);
+  border-radius: var(--fb-radius-sm);
+}
+
+/* Selection */
+::selection {
+  background-color: var(--fb-color-primary-light);
+  color: var(--fb-color-primary-dark);
+}
+
+[data-theme="dark"] ::selection {
+  background-color: var(--fb-color-primary);
+  color: var(--fb-color-text-inverse);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--fb-color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--fb-color-border-hover);
+  border-radius: var(--fb-radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fb-color-text-muted);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--fb-color-border-hover) var(--fb-color-surface);
+}
+
+/* Form elements base */
+input,
+textarea,
+select,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Links */
+a {
+  color: var(--fb-color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Utility classes */
+.fb-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.fb-flex {
+  display: flex;
+}
+
+.fb-flex-col {
+  flex-direction: column;
+}
+
+.fb-items-center {
+  align-items: center;
+}
+
+.fb-justify-center {
+  justify-content: center;
+}
+
+.fb-justify-between {
+  justify-content: space-between;
+}
+
+.fb-gap-1 { gap: var(--fb-space-1); }
+.fb-gap-2 { gap: var(--fb-space-2); }
+.fb-gap-3 { gap: var(--fb-space-3); }
+.fb-gap-4 { gap: var(--fb-space-4); }
+.fb-gap-5 { gap: var(--fb-space-5); }
+.fb-gap-6 { gap: var(--fb-space-6); }
+
+.fb-p-1 { padding: var(--fb-space-1); }
+.fb-p-2 { padding: var(--fb-space-2); }
+.fb-p-3 { padding: var(--fb-space-3); }
+.fb-p-4 { padding: var(--fb-space-4); }
+.fb-p-5 { padding: var(--fb-space-5); }
+.fb-p-6 { padding: var(--fb-space-6); }
+
+.fb-m-1 { margin: var(--fb-space-1); }
+.fb-m-2 { margin: var(--fb-space-2); }
+.fb-m-3 { margin: var(--fb-space-3); }
+.fb-m-4 { margin: var(--fb-space-4); }
+.fb-m-5 { margin: var(--fb-space-5); }
+.fb-m-6 { margin: var(--fb-space-6); }
+
+.fb-text-xs { font-size: var(--fb-font-size-xs); }
+.fb-text-sm { font-size: var(--fb-font-size-sm); }
+.fb-text-base { font-size: var(--fb-font-size-base); }
+.fb-text-lg { font-size: var(--fb-font-size-lg); }
+.fb-text-xl { font-size: var(--fb-font-size-xl); }
+
+.fb-font-medium { font-weight: var(--fb-font-weight-medium); }
+.fb-font-semibold { font-weight: var(--fb-font-weight-semibold); }
+.fb-font-bold { font-weight: var(--fb-font-weight-bold); }
+
+.fb-text-muted { color: var(--fb-color-text-muted); }
+.fb-text-secondary { color: var(--fb-color-text-secondary); }
+.fb-text-error { color: var(--fb-color-error); }
+.fb-text-success { color: var(--fb-color-success); }
+.fb-text-primary { color: var(--fb-color-primary); }
+
+.fb-bg-surface { background-color: var(--fb-color-surface); }
+.fb-bg-background { background-color: var(--fb-color-background); }
+.fb-bg-primary { background-color: var(--fb-color-primary); }
+.fb-bg-error { background-color: var(--fb-color-error); }
+
+.fb-border { border: 1px solid var(--fb-color-border); }
+.fb-border-radius { border-radius: var(--fb-radius-md); }
+.fb-border-radius-sm { border-radius: var(--fb-radius-sm); }
+.fb-border-radius-lg { border-radius: var(--fb-radius-lg); }
+
+.fb-shadow-sm { box-shadow: var(--fb-shadow-sm); }
+.fb-shadow-md { box-shadow: var(--fb-shadow-md); }
+.fb-shadow-lg { box-shadow: var(--fb-shadow-lg); }
+
+.fb-transition { transition: all var(--fb-transition-normal) var(--fb-animation-easing); }
+.fb-transition-fast { transition: all var(--fb-transition-fast) var(--fb-animation-easing); }
+
+.fb-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

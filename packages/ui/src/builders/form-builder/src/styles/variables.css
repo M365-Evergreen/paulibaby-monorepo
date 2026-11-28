@@ -1,0 +1,177 @@
+/**
+ * CSS Custom Properties for Form Builder theming
+ * Import this file to enable theming support
+ */
+
+:root {
+  /* Color Palette - Light Theme */
+  --fb-color-primary: #2563eb;
+  --fb-color-primary-hover: #1d4ed8;
+  --fb-color-primary-light: #dbeafe;
+  --fb-color-primary-dark: #1e40af;
+
+  --fb-color-success: #16a34a;
+  --fb-color-success-hover: #15803d;
+  --fb-color-success-light: #dcfce7;
+
+  --fb-color-warning: #d97706;
+  --fb-color-warning-hover: #b45309;
+  --fb-color-warning-light: #fef3c7;
+
+  --fb-color-error: #dc2626;
+  --fb-color-error-hover: #b91c1c;
+  --fb-color-error-light: #fee2e2;
+
+  --fb-color-background: #ffffff;
+  --fb-color-surface: #f8fafc;
+  --fb-color-surface-hover: #f1f5f9;
+  --fb-color-surface-active: #e2e8f0;
+
+  --fb-color-border: #e2e8f0;
+  --fb-color-border-hover: #cbd5e1;
+  --fb-color-border-focus: #2563eb;
+
+  --fb-color-text: #1e293b;
+  --fb-color-text-secondary: #475569;
+  --fb-color-text-muted: #94a3b8;
+  --fb-color-text-inverse: #ffffff;
+
+  --fb-color-shadow: rgba(0, 0, 0, 0.1);
+  --fb-color-shadow-lg: rgba(0, 0, 0, 0.15);
+  --fb-color-overlay: rgba(0, 0, 0, 0.5);
+
+  /* Spacing Scale */
+  --fb-space-0: 0;
+  --fb-space-1: 2px;
+  --fb-space-2: 4px;
+  --fb-space-3: 8px;
+  --fb-space-4: 12px;
+  --fb-space-5: 16px;
+  --fb-space-6: 24px;
+  --fb-space-7: 32px;
+  --fb-space-8: 48px;
+  --fb-space-9: 64px;
+
+  /* Border Radius */
+  --fb-radius-none: 0;
+  --fb-radius-sm: 4px;
+  --fb-radius-md: 8px;
+  --fb-radius-lg: 12px;
+  --fb-radius-xl: 16px;
+  --fb-radius-full: 9999px;
+
+  /* Shadows */
+  --fb-shadow-sm: 0 1px 2px 0 var(--fb-color-shadow);
+  --fb-shadow-md: 0 4px 6px -1px var(--fb-color-shadow), 0 2px 4px -2px var(--fb-color-shadow);
+  --fb-shadow-lg: 0 10px 15px -3px var(--fb-color-shadow), 0 4px 6px -4px var(--fb-color-shadow);
+  --fb-shadow-xl: 0 20px 25px -5px var(--fb-color-shadow), 0 8px 10px -6px var(--fb-color-shadow);
+
+  /* Transitions */
+  --fb-transition-fast: 100ms ease;
+  --fb-transition-normal: 200ms ease;
+  --fb-transition-slow: 300ms ease;
+
+  /* Typography */
+  --fb-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --fb-font-family-mono: 'SF Mono', 'Fira Code', 'Fira Mono', Menlo, Consolas, monospace;
+
+  --fb-font-size-xs: 0.75rem;    /* 12px */
+  --fb-font-size-sm: 0.875rem;   /* 14px */
+  --fb-font-size-base: 1rem;     /* 16px */
+  --fb-font-size-lg: 1.125rem;   /* 18px */
+  --fb-font-size-xl: 1.25rem;    /* 20px */
+  --fb-font-size-2xl: 1.5rem;    /* 24px */
+  --fb-font-size-3xl: 1.875rem;  /* 30px */
+
+  --fb-font-weight-normal: 400;
+  --fb-font-weight-medium: 500;
+  --fb-font-weight-semibold: 600;
+  --fb-font-weight-bold: 700;
+
+  --fb-line-height-tight: 1.25;
+  --fb-line-height-normal: 1.5;
+  --fb-line-height-relaxed: 1.75;
+
+  /* Z-Index Scale */
+  --fb-z-dropdown: 100;
+  --fb-z-sticky: 200;
+  --fb-z-modal-backdrop: 300;
+  --fb-z-modal: 400;
+  --fb-z-popover: 500;
+  --fb-z-tooltip: 600;
+  --fb-z-toast: 700;
+
+  /* Layout */
+  --fb-header-height: 56px;
+  --fb-sidebar-width: 280px;
+  --fb-config-panel-width: 320px;
+  --fb-canvas-min-width: 400px;
+
+  /* Focus Ring */
+  --fb-focus-ring: 0 0 0 2px var(--fb-color-background), 0 0 0 4px var(--fb-color-primary);
+  --fb-focus-ring-error: 0 0 0 2px var(--fb-color-background), 0 0 0 4px var(--fb-color-error);
+
+  /* Animation */
+  --fb-animation-easing: cubic-bezier(0.4, 0, 0.2, 1);
+  --fb-animation-duration: 200ms;
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+  --fb-color-primary: #3b82f6;
+  --fb-color-primary-hover: #60a5fa;
+  --fb-color-primary-light: #1e3a5f;
+  --fb-color-primary-dark: #60a5fa;
+
+  --fb-color-success: #22c55e;
+  --fb-color-success-hover: #4ade80;
+  --fb-color-success-light: #14532d;
+
+  --fb-color-warning: #f59e0b;
+  --fb-color-warning-hover: #fbbf24;
+  --fb-color-warning-light: #78350f;
+
+  --fb-color-error: #ef4444;
+  --fb-color-error-hover: #f87171;
+  --fb-color-error-light: #7f1d1d;
+
+  --fb-color-background: #0f172a;
+  --fb-color-surface: #1e293b;
+  --fb-color-surface-hover: #334155;
+  --fb-color-surface-active: #475569;
+
+  --fb-color-border: #334155;
+  --fb-color-border-hover: #475569;
+  --fb-color-border-focus: #3b82f6;
+
+  --fb-color-text: #f1f5f9;
+  --fb-color-text-secondary: #cbd5e1;
+  --fb-color-text-muted: #64748b;
+  --fb-color-text-inverse: #0f172a;
+
+  --fb-color-shadow: rgba(0, 0, 0, 0.3);
+  --fb-color-shadow-lg: rgba(0, 0, 0, 0.4);
+  --fb-color-overlay: rgba(0, 0, 0, 0.7);
+
+  --fb-focus-ring: 0 0 0 2px var(--fb-color-background), 0 0 0 4px var(--fb-color-primary);
+  --fb-focus-ring-error: 0 0 0 2px var(--fb-color-background), 0 0 0 4px var(--fb-color-error);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fb-transition-fast: 0ms;
+    --fb-transition-normal: 0ms;
+    --fb-transition-slow: 0ms;
+    --fb-animation-duration: 0ms;
+  }
+}
+
+/* High Contrast */
+@media (prefers-contrast: high) {
+  :root {
+    --fb-color-border: currentColor;
+    --fb-color-border-hover: currentColor;
+    --fb-color-border-focus: currentColor;
+  }
+}

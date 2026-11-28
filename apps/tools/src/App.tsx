@@ -1,5 +1,5 @@
 import {PublicHeader} from '@paulibaby/ui/layouts';
-import {GlobalNavigation, Header} from '@paulibaby/ui';
+import { GlobalNavigation } from '@paulibaby/ui';
 import HtmlToMarkdown from "./components/HtmlToMarkdown";
 import styles from "./index.module.css";
 const navItems = [
@@ -11,9 +11,9 @@ const navItems = [
 export default function App() {
   return (
     <main className={styles['tool-panel']}>
-      <Header>
-        <GlobalNavigation items={navItems}></GlobalNavigation>
-      </Header>
+      <header>
+        <GlobalNavigation items={navItems} />
+      </header>
       <HtmlToMarkdown />
     </main>
   );

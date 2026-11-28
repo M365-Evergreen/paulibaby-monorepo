@@ -1,0 +1,83 @@
+/**
+ * Radio Field Styles
+ */
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fb-space-2);
+  padding: var(--fb-space-2) 0;
+  border: none;
+  margin: 0;
+}
+
+.inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--fb-space-5);
+}
+
+.optionLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--fb-space-2);
+  cursor: pointer;
+  padding: var(--fb-space-1) 0;
+}
+
+.input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.radioMark {
+  position: relative;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--fb-color-border);
+  border-radius: var(--fb-radius-full);
+  background-color: var(--fb-color-background);
+  transition: all var(--fb-transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.input:checked + .radioMark {
+  border-color: var(--fb-color-primary);
+}
+
+.radioMark::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--fb-radius-full);
+  background-color: var(--fb-color-primary);
+  transform: scale(0);
+  transition: transform var(--fb-transition-fast);
+}
+
+.input:checked + .radioMark::after {
+  transform: scale(1);
+}
+
+.input:focus-visible + .radioMark {
+  box-shadow: var(--fb-focus-ring);
+  border-color: var(--fb-color-border-focus);
+}
+
+.input:disabled + .radioMark {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.labelText {
+  font-size: var(--fb-font-size-base);
+  color: var(--fb-color-text);
+  line-height: var(--fb-line-height-normal);
+}

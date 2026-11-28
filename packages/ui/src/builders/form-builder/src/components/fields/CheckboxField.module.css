@@ -1,0 +1,106 @@
+/**
+ * Checkbox Field Styles
+ */
+
+.singleWrapper {
+  width: 100%;
+}
+
+.singleLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--fb-space-3);
+  cursor: pointer;
+  padding: var(--fb-space-2) 0;
+}
+
+.input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.checkmark {
+  position: relative;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--fb-color-border);
+  border-radius: var(--fb-radius-sm);
+  background-color: var(--fb-color-background);
+  transition: all var(--fb-transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.input:checked + .checkmark {
+  background-color: var(--fb-color-primary);
+  border-color: var(--fb-color-primary);
+}
+
+.checkmark::after {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 10px;
+  border: solid var(--fb-color-text-inverse);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform var(--fb-transition-fast);
+}
+
+.input:checked + .checkmark::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.input:focus-visible + .checkmark {
+  box-shadow: var(--fb-focus-ring);
+  border-color: var(--fb-color-border-focus);
+}
+
+.input:disabled + .checkmark {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.labelText {
+  font-size: var(--fb-font-size-base);
+  color: var(--fb-color-text);
+  line-height: var(--fb-line-height-normal);
+  padding-top: var(--fb-space-1);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fb-space-2);
+  padding: var(--fb-space-2) 0;
+  border: none;
+  margin: 0;
+}
+
+.optionLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--fb-space-3);
+  cursor: pointer;
+  padding: var(--fb-space-1) 0;
+}
+
+.helpText {
+  font-size: var(--fb-font-size-xs);
+  color: var(--fb-color-text-muted);
+  margin-left: calc(20px + var(--fb-space-3));
+}
+
+.errorText {
+  font-size: var(--fb-font-size-xs);
+  color: var(--fb-color-error);
+  display: flex;
+  align-items: center;
+  gap: var(--fb-space-1);
+  margin-left: calc(20px + var(--fb-space-3));
+}

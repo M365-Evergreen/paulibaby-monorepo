@@ -1,0 +1,61 @@
+/**
+ * Preview Toggle Styles
+ */
+
+.toggle {
+  display: inline-flex;
+  background-color: var(--fb-color-surface);
+  border: 1px solid var(--fb-color-border);
+  border-radius: var(--fb-radius-md);
+  overflow: hidden;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--fb-space-2);
+  padding: var(--fb-space-2) var(--fb-space-4);
+  font-size: var(--fb-font-size-sm);
+  font-weight: var(--fb-font-weight-medium);
+  color: var(--fb-color-text-muted);
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all var(--fb-transition-fast);
+  white-space: nowrap;
+}
+
+.button:hover {
+  color: var(--fb-color-text);
+  background-color: var(--fb-color-background);
+}
+
+.button:focus-visible {
+  outline: none;
+  box-shadow: var(--fb-focus-ring);
+  z-index: 1;
+}
+
+.button.active {
+  color: var(--fb-color-primary);
+  background-color: var(--fb-color-primary-light);
+}
+
+.button.active:hover {
+  background-color: var(--fb-color-primary);
+  color: var(--fb-color-text-inverse);
+}
+
+.icon {
+  font-size: var(--fb-font-size-base);
+}
+
+.label {
+  display: none;
+}
+
+@media (min-width: 400px) {
+  .label {
+    display: inline;
+  }
+}

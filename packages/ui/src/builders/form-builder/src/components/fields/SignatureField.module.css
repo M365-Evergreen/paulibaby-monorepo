@@ -1,0 +1,92 @@
+/**
+ * Signature Field Styles
+ */
+
+.signatureWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fb-space-3);
+}
+
+.canvas {
+  width: 100%;
+  max-width: 500px;
+  height: 200px;
+  background-color: var(--fb-color-background);
+  border: 2px dashed var(--fb-color-border);
+  border-radius: var(--fb-radius-md);
+  cursor: crosshair;
+  transition: border-color var(--fb-transition-fast), box-shadow var(--fb-transition-fast);
+  touch-action: none;
+}
+
+.canvas:hover:not(.disabled) {
+  border-color: var(--fb-color-primary);
+}
+
+.canvas.drawing {
+  border-color: var(--fb-color-primary);
+  border-style: solid;
+  box-shadow: var(--fb-shadow-md);
+}
+
+.canvas:focus {
+  outline: none;
+  border-color: var(--fb-color-border-focus);
+  box-shadow: var(--fb-focus-ring);
+}
+
+.canvas.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  border-style: dashed;
+}
+
+.hasError .canvas {
+  border-color: var(--fb-color-error);
+}
+
+.hasError .canvas:focus {
+  box-shadow: var(--fb-focus-ring-error);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fb-space-3);
+  flex-wrap: wrap;
+}
+
+.clearButton {
+  padding: var(--fb-space-2) var(--fb-space-4);
+  font-size: var(--fb-font-size-sm);
+  font-weight: var(--fb-font-weight-medium);
+  color: var(--fb-color-error);
+  background-color: var(--fb-color-error-light);
+  border: none;
+  border-radius: var(--fb-radius-sm);
+  cursor: pointer;
+  transition: all var(--fb-transition-fast);
+}
+
+.clearButton:hover:not(:disabled) {
+  background-color: var(--fb-color-error);
+  color: var(--fb-color-text-inverse);
+}
+
+.clearButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.status {
+  font-size: var(--fb-font-size-sm);
+  color: var(--fb-color-success);
+  font-weight: var(--fb-font-weight-medium);
+}
+
+.hint {
+  font-size: var(--fb-font-size-sm);
+  color: var(--fb-color-text-muted);
+}
