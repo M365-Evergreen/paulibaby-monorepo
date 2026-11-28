@@ -1,4 +1,4 @@
-import React, { JSX } from 'react';
+import React from 'react';
 import { SearchIcon } from 'lucide-react';
 import type { SearchProps } from './Search.props';
 import styles from './Search.module.css';

@@ -15,6 +15,7 @@ export {
   Text,
   Toast,
   TreeNavigation,
+  Table,
 } from './primitives';
 
 export type {
@@ -26,9 +27,15 @@ export type {
   CarouselProps,
   HeroProps,
   ModalProps,
+  ModalSize,
   NavbarProps,
   PaginationProps,
   SearchProps,
+  TableProps,
+  TableColumn,
+  TableAlign,
+  TableSort,
+  TableSortDirection,
   TabsListProps,
   TextProps,
   ToastProps,
@@ -65,20 +72,22 @@ export type {
 
 // Layouts
 export {
-  Header,
+  PublicHeader,
   Grid,
   Container,
   AppShell,
   AgentShell,
   EditorShell,
-  Layout,
+
 } from '../layouts';
 
 export type {
-  HeaderProps,
+  PublicHeaderProps,
   GridProps,
   ContainerProps,
   AppShellProps,
+  AgentShellProps,
+
 } from '../layouts';
 
 // Menus

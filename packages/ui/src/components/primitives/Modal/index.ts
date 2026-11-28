@@ -1,2 +1,2 @@
-export { default as Modal } from './Modal';
-export type { ModalProps } from './component.types';
+export { Modal, default } from './Modal';
+export type { ModalProps, ModalSize } from './component.types';

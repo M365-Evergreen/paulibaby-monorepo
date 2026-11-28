@@ -1,0 +1,58 @@
+{
+  "items": [
+    {
+      "id": "Home",
+      "label": "Home",
+      "hidden": false,
+      "icon": "home",
+      "href": "/",
+      "children": [],
+      "visible": true
+    },
+    {
+      "id": "Settings",
+      "label": "Settings",
+      "hidden": false,
+      "icon": "settings",
+      "href": "/settings",
+      "children": [],
+      "visible": true
+    },
+    {
+      "id": "Files",
+      "label": "Files",
+      "hidden": false,
+      "icon": "folder",
+      "href": "/files",
+      "children": [],
+      "visible": true
+    },
+    {
+      "id": "Tables",
+      "label": "Tables",
+      "hidden": false,
+      "icon": "list",
+      "href": "/tables",
+      "children": [],
+      "visible": true
+    },
+    {
+      "id": "forms",
+      "label": "Forms",
+      "hidden": false,
+      "icon": "file-text",
+      "href": "/forms",
+      "children": [],
+      "visible": true
+    },
+    {
+      "id": "Logout",
+      "label": "Logout",
+      "hidden": false,
+      "icon": "log-out",
+      "href": "/logout",
+      "children": [],
+      "visible": true
+    }
+  ]
+}

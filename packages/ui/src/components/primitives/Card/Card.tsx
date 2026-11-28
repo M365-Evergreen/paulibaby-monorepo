@@ -1,5 +1,5 @@
 import React from 'react'
-import { CardProps } from './Card.types'
+import type { CardProps } from './Card.types'
 import styles from './Card.module.css'
 
 const Card: React.FC<CardProps> = ({ children,  ...props }) => {

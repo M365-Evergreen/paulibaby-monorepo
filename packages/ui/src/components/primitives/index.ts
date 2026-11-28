@@ -14,7 +14,7 @@ export { Hero } from './Hero';
 export type { HeroProps } from './Hero';
 
 export { Modal } from './Modal';
-export type { ModalProps } from './Modal';
+export type { ModalProps, ModalSize } from './Modal';
 
 export { Navbar } from './Navbar';
 export type { NavbarProps } from './Navbar';
@@ -41,3 +41,12 @@ export type {
   TreeNavigationItemId,
   TreeNavigationConfig,
 } from './TreeNavigation';
+
+export { Table } from './Table';
+export type {
+  TableAlign,
+  TableColumn,
+  TableProps,
+  TableSort,
+  TableSortDirection,
+} from './Table';

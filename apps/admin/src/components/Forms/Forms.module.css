@@ -1,0 +1,10 @@
+.formsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}

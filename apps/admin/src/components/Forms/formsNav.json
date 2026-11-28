@@ -1,0 +1,21 @@
+{
+    "items": [
+        {
+            "id": "all-forms",
+            "label": "All forms",
+            "isDefault": true,
+            "icon": "",
+            "href": "/form1",
+            "children": []
+        },
+        {
+            "id": "new-form",
+            "label": "New form",
+            "isDefault": false,
+            "icon": "",
+            "href": "/form2",
+            "children": []
+        }
+    ]   
+    
+}

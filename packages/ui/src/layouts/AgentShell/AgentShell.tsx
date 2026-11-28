@@ -1,4 +1,3 @@
-import React from 'react';
 import styles from './AgentShell.module.css';
 
 import type { AgentShellProps } from './AgentShell.types';

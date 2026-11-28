@@ -1,5 +1,4 @@
 // Generated from Figma: button:Button
-import { MouseEventHandler } from 'react';
 import styles from './Button.module.css';
 import { SearchIcon } from 'lucide-react';
 
@@ -14,11 +13,19 @@ export function Button({
   onClick,
   className,
 }: ButtonProps) {
-return (
-  <button className={styles.button}>  
-    {showIcon && <SearchIcon className={styles.iconSearch} aria-hidden="true" />}
-    <span className={styles.label}>{label}</span>
-  </button>
-);
-} 
-   export default Button;
+  return (
+    <button
+      type="button"
+      className={[styles.button, className].filter(Boolean).join(' ')}
+      data-variant={variant}
+      data-size={size}
+      disabled={disabled}
+      onClick={onClick}
+    >
+      {showIcon && <SearchIcon className={styles.iconSearch} aria-hidden="true" />}
+      <span className={styles.label}>{label}</span>
+    </button>
+  );
+}
+
+export default Button;

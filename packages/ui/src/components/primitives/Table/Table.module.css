@@ -1,0 +1,143 @@
+.container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: 0.875rem;
+  color: var(--table-colour, #292929);
+}
+
+.header {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--table-border-colour, #e5e5e5);
+  font-weight: 600;
+  color: var(--table-header-colour, #525252);
+  background: var(--table-header-background, transparent);
+}
+
+.sortButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.sortButton:hover {
+  color: var(--table-colour, #292929);
+}
+
+.sortButton:focus-visible {
+  outline: 2px solid var(--table-focus-colour, #2563eb);
+  outline-offset: 2px;
+}
+
+.sortButton_left {
+  justify-content: flex-start;
+}
+
+.sortButton_centre {
+  justify-content: center;
+}
+
+.sortButton_right {
+  justify-content: flex-end;
+}
+
+.sortIcon {
+  flex-shrink: 0;
+}
+
+.sortIconActive {
+  opacity: 1;
+}
+
+.sortIconMuted {
+  opacity: 0.35;
+}
+
+.cell {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--table-border-colour, #e5e5e5);
+  vertical-align: middle;
+}
+
+.row {
+  background: var(--table-row-background, transparent);
+}
+
+.row:last-child .cell {
+  border-bottom: 0;
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+.clickable:hover {
+  background: var(--table-row-hover-background, #f7f7f7);
+}
+
+.clickable:focus-visible {
+  outline: 2px solid var(--table-focus-colour, #2563eb);
+  outline-offset: -2px;
+  background: var(--table-row-hover-background, #f7f7f7);
+}
+
+.left {
+  text-align: left;
+}
+
+.centre {
+  text-align: center;
+}
+
+.right {
+  text-align: right;
+}
+
+.noWrap {
+  white-space: nowrap;
+}
+
+.empty {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--table-muted-colour, #737373);
+}
+
+.skeleton {
+  display: inline-block;
+  width: 70%;
+  height: 0.875rem;
+  border-radius: 4px;
+  background: var(--table-skeleton-background, #e5e5e5);
+  animation: table-skeleton-pulse 1.4s ease-in-out infinite;
+  vertical-align: middle;
+}
+
+@keyframes table-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
