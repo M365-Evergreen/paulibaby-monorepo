@@ -1,0 +1,21 @@
+@import '@paulibaby/ui/tokens.css';
+
+.appShell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.mainContent {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-primary);
+}

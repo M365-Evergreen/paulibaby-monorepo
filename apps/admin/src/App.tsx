@@ -1,8 +1,5 @@
-import React from 'react';
-import AppShell from './layout/AppShell';  
+import AppShell from './AppShell';
 
-const App: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  return <AppShell>{children}</AppShell>;
-};
-
-export default App;
+export default function App() {
+  return <AppShell />;
+}

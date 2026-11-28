@@ -16,6 +16,7 @@
   "d1_databases": [
     {
       "binding": "DB",
+      "database_name": "paulibaby-admin",
       "database_id": "438035e3-fae3-41b0-9883-dbf35d363685",
       // Relative to this file: apps/admin/migrations
       "migrations_dir": "migrations",

@@ -9,7 +9,9 @@
 		"lint": "eslint .",
 		"preview": "pnpm run build && vite preview",
 		"deploy": "pnpm run build && wrangler deploy",
-		"cf-typegen": "wrangler types"
+		"cf-typegen": "wrangler types",
+    "db:migrate:local": "wrangler d1 migrations apply paulibaby-admin --local",
+    "db:migrate": "wrangler d1 migrations apply paulibaby-admin --remote"
 	},
 	"dependencies": {
 		"react": "^19.3.1",
