@@ -3,14 +3,16 @@
  */
 
 import React, { useEffect, useCallback } from 'react';
-import { DndContext, closestCorners, KeyboardSensor, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
+import { DndContext, closestCorners, KeyboardSensor, PointerSensor, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core';
+import { arrayMove } from '@dnd-kit/sortable';
 import { FormBuilderProvider, useFormBuilder } from '../context';
 import { FieldPalette } from './FieldPalette';
 import { FormCanvas } from './FormCanvas';
 import { FieldConfigPanel } from './FieldConfigPanel';
 import { StepNavigator } from './StepNavigator';
 import { PreviewToggle } from './PreviewToggle';
-import type { FormSchema, FormBuilderProps } from '../types';
+import type { FieldConfig, FieldType, FormSchema, FormBuilderProps } from '../types';
+import { getFieldType, generateFieldId } from '../utils';
 import styles from './FormBuilder.module.css';
 
 function FormBuilderInner({
@@ -19,7 +21,82 @@ function FormBuilderInner({
   className,
   style,
 }: FormBuilderInnerProps) {
-  const { state, exportSchema, canUndo, canRedo, undo, redo } = useFormBuilder();
+  const { state, exportSchema, canUndo, canRedo, undo, redo, addField, reorderFields, selectField } = useFormBuilder();
+
+  // Drop handling: palette items create a new field in the drop target step;
+  // existing fields are reordered within the active step.
+  const handleDragEnd = useCallback(
+    (event: DragEndEvent) => {
+      const { active, over } = event;
+      if (!over || state.isPreviewMode) return;
+
+      const activeData = active.data.current as { fieldType?: FieldType } | undefined;
+      const overData = over.data.current as { stepId?: string } | undefined;
+      const allFields = state.schema.steps.flatMap((s) => s.fields);
+      const isExistingField = allFields.some((f) => f.id === active.id);
+
+      if (activeData?.fieldType && !isExistingField) {
+        // New field dragged from the palette onto the canvas
+        const definition = getFieldType(activeData.fieldType);
+        if (!definition) return;
+
+        const stepId = overData?.stepId ?? state.activeStepId;
+        const step = state.schema.steps.find((s) => s.id === stepId);
+        if (!step) return;
+
+        // Drop onto a specific field -> insert before it; onto the canvas -> append
+        let index: number | undefined;
+        if (over.id !== 'form-canvas') {
+          const overIndex = step.fields.findIndex((f) => f.id === over.id);
+          if (overIndex !== -1) index = overIndex;
+        }
+
+        // Field `name` is the form-values key, so keep it unique across the schema
+        const baseName = definition.defaultConfig.name || activeData.fieldType;
+        const existingNames = new Set(allFields.map((f) => f.name));
+        let name = baseName;
+        let counter = 2;
+        while (existingNames.has(name)) {
+          name = `${baseName}_${counter++}`;
+        }
+
+        const field = {
+          ...definition.defaultConfig,
+          id: generateFieldId(activeData.fieldType),
+          name,
+          type: activeData.fieldType,
+        } as FieldConfig;
+
+        addField(field, stepId, index);
+        selectField(field.id);
+        return;
+      }
+
+      if (isExistingField) {
+        // Existing field reordered within the active step
+        const step = state.schema.steps.find((s) => s.id === state.activeStepId);
+        if (!step) return;
+        const oldIndex = step.fields.findIndex((f) => f.id === active.id);
+        if (oldIndex === -1) return;
+
+        if (over.id === 'form-canvas') {
+          if (oldIndex !== step.fields.length - 1) {
+            reorderFields(
+              [...step.fields.filter((f) => f.id !== active.id).map((f) => f.id), active.id as string],
+              step.id
+            );
+          }
+          return;
+        }
+
+        const newIndex = step.fields.findIndex((f) => f.id === over.id);
+        if (newIndex !== -1 && newIndex !== oldIndex) {
+          reorderFields(arrayMove(step.fields, oldIndex, newIndex).map((f) => f.id), step.id);
+        }
+      }
+    },
+    [state, addField, reorderFields, selectField]
+  );
 
   // Keyboard shortcuts
   const handleKeyDown = useCallback(
@@ -76,9 +153,14 @@ function FormBuilderInner({
     }),
     useSensor(KeyboardSensor, {
       coordinateGetter: (event) => {
-        const target = event.currentTarget as HTMLElement;
-        const rect = target.getBoundingClientRect();
-        return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+        // The keyboard sensor listens on document, so event.currentTarget is the
+        // document (no getBoundingClientRect) — use the event target instead,
+        // which is the focused draggable while dragging.
+        const target = event.target instanceof HTMLElement ? event.target : document.activeElement;
+        const rect = target instanceof HTMLElement ? target.getBoundingClientRect() : null;
+        return rect
+          ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
+          : { x: 0, y: 0 };
       },
     })
   );
@@ -87,6 +169,7 @@ function FormBuilderInner({
     <DndContext
       sensors={sensors}
       collisionDetection={closestCorners}
+      onDragEnd={handleDragEnd}
       accessibility={{
         announcements: {
           onDragStart: ({ active }) => `Picked up ${active.data.current?.fieldType || 'field'}`,

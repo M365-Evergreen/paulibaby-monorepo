@@ -9,6 +9,7 @@ import { useFormBuilder, useActiveStep } from '../context';
 import { FieldRenderer } from './FieldRenderer';
 import type { FieldConfig } from '../types';
 import styles from './FormCanvas.module.css';
+import { Icon } from 'lucide-react';
 
 interface SortableFieldProps {
   field: FieldConfig;
@@ -68,7 +69,9 @@ export function FormCanvas() {
       >
         {fields.length === 0 ? (
           <div className={styles.emptyState} data-empty>
-            <div className={styles.emptyIcon}>📄</div>
+            <div className={styles.emptyIcon}>
+              <Icon name="File" size={16} />
+            </div>
             <h3 className={styles.emptyTitle}>No fields yet</h3>
             <p className={styles.emptyText}>
               Drag fields from the palette to build your form

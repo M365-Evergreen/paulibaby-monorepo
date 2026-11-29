@@ -12,7 +12,9 @@
     "dev:agent": "pnpm --filter @paulibaby/agent dev",
     "dev:admin": "pnpm --filter @paulibaby/admin dev",
     "dev:builder": "pnpm --filter @paulibaby/builder dev",
-    "create:component": "node scripts/create-component.js"
+    "create:component": "node scripts/create-component.js",
+    "db:migrate:local": "wrangler d1 migrations apply paulibaby-blog --local",
+    "db:migrate": "wrangler d1 migrations apply paulibaby-blog --remote"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.70.2",
@@ -31,6 +33,7 @@
     "lucide-react": "^1.80.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
+    "vitest": "^5.1.2",
     "zod": "^4.6.7"
   }
 }

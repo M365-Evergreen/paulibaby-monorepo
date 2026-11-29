@@ -8,6 +8,7 @@ import { CSS } from '@dnd-kit/utilities';
 import { getFieldTypesByCategory } from '../utils';
 import type { FieldCategory, FieldTypeDefinition } from '../types';
 import styles from './FieldPalette.module.css';
+import { Icon } from 'lucide-react';
 
 const CATEGORY_LABELS: Record<FieldCategory, string> = {
   basic: 'Basic Fields',
@@ -15,10 +16,10 @@ const CATEGORY_LABELS: Record<FieldCategory, string> = {
   layout: 'Layout',
 };
 
-const CATEGORY_ICONS: Record<FieldCategory, string> = {
-  basic: '📝',
-  advanced: '⚡',
-  layout: '📐',
+const CATEGORY_ICONS: Record<FieldCategory, React.ReactNode> = {
+  basic: <Icon name="Text" size={16} />,
+  advanced: <Icon name="Zap" size={16} />,
+  layout: <Icon name="Ruler" size={16} />,
 };
 
 interface FieldPaletteItemProps {
@@ -46,7 +47,6 @@ function FieldPaletteItem({ definition }: FieldPaletteItemProps) {
       role="button"
       tabIndex={0}
       aria-label={`Add ${definition.label} field`}
-      draggable={true}
     >
       <span className={styles.icon} aria-hidden="true">
         {definition.icon}

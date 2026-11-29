@@ -1,4 +1,5 @@
 @import '@paulibaby/ui/styles/tokens.css';
+@import '@paulibaby/ui/styles/reset.css';
 @import '@paulibaby/ui/styles/layout.css';
 
 .tool-panel {
@@ -8,6 +9,11 @@
   background-color: var(--color-bg-primary, #ffffff);
   color: var(--color-text-primary, #242424);
   font-family: var(--font-sans, system-ui, sans-serif);
+}
+
+.tool-stack {
+  display: grid;
+  gap: var(--space-lg, 1.5rem);
 }
 
 .output-actions {
