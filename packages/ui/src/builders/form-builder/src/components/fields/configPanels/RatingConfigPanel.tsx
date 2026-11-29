@@ -32,9 +32,9 @@ export function RatingConfigPanel({ config, onChange }: FieldConfigPanelProps) {
             value={ratingConfig.icon || 'star'}
             onChange={(e) => onChange({ icon: e.target.value as 'star' | 'heart' | 'thumb' })}
           >
-            <option value="star">⭐ Star</option>
-            <option value="heart">♥️ Heart</option>
-            <option value="thumb">👍 Thumb</option>
+            <option value="star">Star</option>
+            <option value="heart">Heart</option>
+            <option value="thumb">Thumb</option>
           </select>
         </div>
         <div className={styles.field}>

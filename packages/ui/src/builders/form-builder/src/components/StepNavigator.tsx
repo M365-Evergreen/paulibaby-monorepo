@@ -7,6 +7,7 @@ import { CSS } from '@dnd-kit/utilities';
 import { useFormBuilder, useActiveStep } from '../context';
 import type { FormStep } from '../types';
 import styles from './StepNavigator.module.css';
+import { Icon } from 'lucide-react';
 
 interface SortableStepProps {
   step: FormStep;
@@ -80,7 +81,7 @@ function SortableStep({ step, index }: SortableStepProps) {
           aria-label="Duplicate step"
           title="Duplicate step"
         >
-          📋
+          <Icon name="Square" size={16} />
         </button>
         {state.schema.steps.length > 1 && (
           <button
@@ -90,7 +91,7 @@ function SortableStep({ step, index }: SortableStepProps) {
             aria-label="Remove step"
             title="Remove step"
           >
-            ✕
+            <Icon name="X" size={16} />
           </button>
         )}
         <span className={styles.dragHandle} aria-hidden="true">⋮⋮</span>

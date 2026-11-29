@@ -8,10 +8,11 @@ import React, {
   useReducer,
   useCallback,
   useMemo,
-  ReactNode,
 } from 'react';
+import type { ReactNode } from 'react';
 import type { FormSchema, FormStep, FieldConfig, FormSettings, FormValues, FormErrors } from '../types';
-import { formBuilderReducer, initialState, FormBuilderState, FormBuilderAction } from './FormBuilderReducer';
+import { formBuilderReducer, initialState } from './FormBuilderReducer';
+import type { FormBuilderState, FormBuilderAction } from './FormBuilderReducer';
 
 // Validation functions - imported directly to avoid circular deps
 import { validateField as validateFieldUtil, validateStep as validateStepUtil, validateForm as validateFormUtil } from '../utils/validation';

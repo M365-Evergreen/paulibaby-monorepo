@@ -6,6 +6,7 @@ import React, { useCallback, useRef, useState } from 'react';
 import type { FileUploadFieldConfig, FieldComponentProps } from '../../types';
 import { BaseField } from './BaseField';
 import styles from './FileUploadField.module.css';
+import { Icon } from 'lucide-react';
 
 export function FileUploadField({
   config,
@@ -153,17 +154,17 @@ export function FileUploadField({
   };
 
   const getFileIcon = (file: File): React.ReactNode => {
-    if (file.type.startsWith('image/')) return '🖼️';
-    if (file.type.startsWith('video/')) return '🎬';
-    if (file.type.startsWith('audio/')) return '🎵';
-    if (file.type === 'application/pdf') return '📄';
+    if (file.type.startsWith('image/')) return <Icon name="Image" size={16} />;
+    if (file.type.startsWith('video/')) return <Icon name="Film" size={16} />;
+    if (file.type.startsWith('audio/')) return <Icon name="Music" size={16} />;
+    if (file.type === 'application/pdf') return <Icon name="File" size={16} />;
     if (file.type.includes('word') || file.name.endsWith('.doc') || file.name.endsWith('.docx'))
-      return '📝';
+      return <Icon name="File" size={16} />;
     if (file.type.includes('excel') || file.name.endsWith('.xls') || file.name.endsWith('.xlsx'))
-      return '📊';
+      return <Icon name="BarChart" size={16} />;
     if (file.type.includes('zip') || file.name.endsWith('.zip') || file.name.endsWith('.rar'))
-      return '📦';
-    return '📎';
+      return <Icon name="Box" size={16} />;
+    return <Icon name="Paperclip" size={16} />;
   };
 
   return (
@@ -241,7 +242,7 @@ export function FileUploadField({
                   disabled={disabled || readOnly}
                   aria-label={`Remove ${file.name}`}
                 >
-                  ✕
+                  <Icon name="X" size={16} />
                 </button>
               </div>
             ))}

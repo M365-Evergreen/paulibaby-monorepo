@@ -1,5 +1,6 @@
-import {PublicHeader} from '@paulibaby/ui/layouts';
+import { PublicHeader } from '@paulibaby/ui/layouts';
 import { GlobalNavigation } from '@paulibaby/ui';
+import { ThemeDesigner } from '@paulibaby/theme-designer';
 import HtmlToMarkdown from "./components/HtmlToMarkdown";
 import styles from "./index.module.css";
 const navItems = [
@@ -14,7 +15,10 @@ export default function App() {
       <header>
         <GlobalNavigation items={navItems} />
       </header>
-      <HtmlToMarkdown />
+      <div className={styles['tool-stack']}>
+        <HtmlToMarkdown />
+        <ThemeDesigner />
+      </div>
     </main>
   );
 }

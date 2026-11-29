@@ -6,10 +6,12 @@ import type { RatingFieldConfig, FieldComponentProps } from '../../types';
 import { BaseField } from './BaseField';
 import styles from './RatingField.module.css';
 
+import { Icon } from 'lucide-react';
+
 const ICONS = {
-  star: { empty: '☆', full: '★' },
-  heart: { empty: '♡', full: '♥' },
-  thumb: { empty: '👍', full: '👍' },
+  star: { empty: <Icon name="Star" size={16} />, full: <Icon name="Star" size={16} /> },
+  heart: { empty: <Icon name="Heart" size={16} />, full: <Icon name="Heart" size={16} /> },
+  thumb: { empty: <Icon name="ThumbsUp" size={16} />, full: <Icon name="ThumbsUp" size={16} /> },
 };
 
 export function RatingField({

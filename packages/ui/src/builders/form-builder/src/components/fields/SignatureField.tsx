@@ -194,7 +194,9 @@ export function SignatureField({
             Clear
           </button>
           {signatureDataUrl || value ? (
-            <span className={styles.status}>✓ Signature captured</span>
+            <span className={styles.status}>
+              <Icon name="Check" size={16} /> Signature captured
+            </span>
           ) : (
             <span className={styles.hint}>Draw your signature above</span>
           )}

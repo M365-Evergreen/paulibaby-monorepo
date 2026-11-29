@@ -15,4 +15,8 @@ export type { AgentShellProps } from './AgentShell';
 
 export { EditorShell } from './EditorShell';
 
+export { BuilderShell } from './BuilderShell';
+export type { BuilderShellProps } from './BuilderShell';
 
+export { AdminHeader } from './AdminHeader';
+export type { AdminHeaderProps } from './AdminHeader';
