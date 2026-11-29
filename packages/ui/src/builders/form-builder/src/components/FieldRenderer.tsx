@@ -6,6 +6,7 @@ import { getFieldType } from '../utils';
 import { useFormBuilder } from '../context';
 import type { FieldConfig } from '../types';
 import styles from './FieldRenderer.module.css';
+import { Icon } from 'lucide-react';
 
 interface FieldRendererProps {
   field: FieldConfig;
@@ -72,7 +73,7 @@ export function FieldRenderer({ field }: FieldRendererProps) {
               }}
               aria-label="Remove field"
             >
-              ✕
+              <Icon name="X" size={16} />
             </button>
           </div>
         )}
@@ -123,7 +124,7 @@ export function FieldRenderer({ field }: FieldRendererProps) {
             aria-label="Duplicate field"
             title="Duplicate (Ctrl+Enter)"
           >
-            📋
+            <Icon name="Square" size={16} />
           </button>
           <button
             type="button"
@@ -136,7 +137,7 @@ export function FieldRenderer({ field }: FieldRendererProps) {
             aria-label="Remove field"
             title="Delete"
           >
-            ✕
+            <Icon name="X" size={16} />
           </button>
         </div>
       )}

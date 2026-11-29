@@ -7,18 +7,19 @@ import { useSelectedField, useFormBuilder } from '../context';
 import { getFieldType } from '../utils';
 import type { FieldConfig } from '../types';
 import styles from './FieldConfigPanel.module.css';
+import { Icon } from 'lucide-react';
 
 interface ConfigTab {
   id: string;
   label: string;
-  icon: string;
+  icon: React.ReactNode;
 }
 
 const TABS: ConfigTab[] = [
-  { id: 'general', label: 'General', icon: '⚙️' },
-  { id: 'validation', label: 'Validation', icon: '✓' },
-  { id: 'conditional', label: 'Logic', icon: '🔗' },
-  { id: 'advanced', label: 'Advanced', icon: '🔧' },
+  { id: 'general', label: 'General', icon: <Icon name="Gear" size={16} /> },
+  { id: 'validation', label: 'Validation', icon: <Icon name="Check" size={16} /> },
+  { id: 'conditional', label: 'Logic', icon: <Icon name="Link2" size={16} /> },
+  { id: 'advanced', label: 'Advanced', icon: <Icon name="Scissors" size={16} /> },
 ];
 
 export function FieldConfigPanel() {
@@ -26,27 +27,12 @@ export function FieldConfigPanel() {
   const selectedField = useSelectedField();
   const [activeTab, setActiveTab] = useState('general');
 
-  if (!selectedField) {
-    return (
-      <div className={styles.empty}>
-        <div className={styles.emptyIcon}>📝</div>
-        <h3 className={styles.emptyTitle}>No field selected</h3>
-        <p className={styles.emptyText}>
-          Click on a field in the canvas to configure its properties
-        </p>
-      </div>
-    );
-  }
-
-  const definition = getFieldType(selectedField.type);
-  const fieldId = selectedField.id;
-
-  const handleUpdate = (updates: Partial<FieldConfig>) => {
-    updateField(fieldId, updates);
-  };
+  const definition = selectedField ? getFieldType(selectedField.type) : undefined;
 
   // General tab fields
-  const generalFields = useMemo(() => [
+  const generalFields = useMemo(() => {
+    if (!selectedField) return [];
+    return [
     {
       name: 'label',
       label: 'Label',
@@ -103,10 +89,12 @@ export function FieldConfigPanel() {
       type: 'checkbox' as const,
       checked: selectedField.hidden,
     },
-  ], [selectedField]);
+    ];
+  }, [selectedField]);
 
   // Validation tab fields
   const validationFields = useMemo(() => {
+    if (!selectedField) return [];
     const fields = [];
     const validation = selectedField.validation || [];
 
@@ -148,11 +136,11 @@ export function FieldConfigPanel() {
     });
 
     return fields;
-  }, [selectedField.validation]);
+  }, [selectedField]);
 
   // Type-specific fields
   const typeSpecificFields = useMemo(() => {
-    if (!definition) return [];
+    if (!selectedField || !definition) return [];
 
     const fields = [];
     const config = selectedField as any;
@@ -459,6 +447,26 @@ export function FieldConfigPanel() {
     return fields;
   }, [selectedField, definition]);
 
+  if (!selectedField) {
+    return (
+      <div className={styles.empty}>
+        <div className={styles.emptyIcon}>
+          <Icon name="Text" size={16} />
+        </div>
+        <h3 className={styles.emptyTitle}>No field selected</h3>
+        <p className={styles.emptyText}>
+          Click on a field in the canvas to configure its properties
+        </p>
+      </div>
+    );
+  }
+
+  const fieldId = selectedField.id;
+
+  const handleUpdate = (updates: Partial<FieldConfig>) => {
+    updateField(fieldId, updates);
+  };
+
   const handleChange = (name: string, value: any) => {
     // Handle nested properties like validation.required
     const keys = name.split('.');
@@ -606,7 +614,7 @@ export function FieldConfigPanel() {
           onClick={() => selectField(null)}
           aria-label="Close panel"
         >
-          ✕
+          <Icon name="X" size={16} />
         </button>
       </div>
 

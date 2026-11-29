@@ -153,9 +153,14 @@ function FormBuilderInner({
     }),
     useSensor(KeyboardSensor, {
       coordinateGetter: (event) => {
-        const target = event.currentTarget as HTMLElement;
-        const rect = target.getBoundingClientRect();
-        return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+        // The keyboard sensor listens on document, so event.currentTarget is the
+        // document (no getBoundingClientRect) — use the event target instead,
+        // which is the focused draggable while dragging.
+        const target = event.target instanceof HTMLElement ? event.target : document.activeElement;
+        const rect = target instanceof HTMLElement ? target.getBoundingClientRect() : null;
+        return rect
+          ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
+          : { x: 0, y: 0 };
       },
     })
   );

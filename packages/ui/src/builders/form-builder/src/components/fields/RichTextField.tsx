@@ -6,6 +6,7 @@
 import type { FieldComponentProps } from '../../types';
 import { BaseField } from './BaseField';
 import styles from './RichTextField.module.css';
+import { Icon } from 'lucide-react';
 
 export function RichTextField({
   config,
@@ -50,7 +51,7 @@ export function RichTextField({
           </button>
           <div className={styles.toolbarDivider} />
           <button type="button" className={styles.toolbarButton} disabled={disabled || readOnly} title="Link">
-            🔗
+            <Icon name="Link" size={16} />
           </button>
           <button type="button" className={styles.toolbarButton} disabled={disabled || readOnly} title="Bullet list">
             • List

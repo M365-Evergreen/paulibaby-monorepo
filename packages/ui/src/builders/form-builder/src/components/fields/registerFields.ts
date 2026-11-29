@@ -39,26 +39,28 @@ const validateFieldWrapper = (value: unknown, config: FieldConfig): string | nul
   return result.error || null;
 };
 
-// Field Icons
+// Field Icons (Lucide React)
+import { Icon } from 'lucide-react';
+
 const Icons = {
-  text: '📝',
-  email: '📧',
-  password: '🔒',
-  url: '🔗',
-  tel: '📞',
-  textarea: '📄',
-  number: '🔢',
-  select: '📋',
-  multiselect: '📋',
-  checkbox: '☑️',
-  radio: '🔘',
-  date: '📅',
-  datetime: '📅',
-  time: '⏰',
-  file: '📎',
-  richtext: '✍️',
-  signature: '✒️',
-  rating: '⭐',
+  text: <Icon name="Text" size={16} />,
+  email: <Icon name="Mail" size={16} />,
+  password: <Icon name="Lock" size={16} />,
+  url: <Icon name="Link" size={16} />,
+  tel: <Icon name="Phone" size={16} />,
+  textarea: <Icon name="File" size={16} />,
+  number: <Icon name="Number" size={16} />,
+  select: <Icon name="Square" size={16} />,
+  multiselect: <Icon name="Square" size={16} />,
+  checkbox: <Icon name="Checkbox" size={16} />,
+  radio: <Icon name="Radio" size={16} />,
+  date: <Icon name="Calendar" size={16} />,
+  datetime: <Icon name="Calendar" size={16} />,
+  time: <Icon name="Clock" size={16} />,
+  file: <Icon name="Paperclip" size={16} />,
+  richtext: <Icon name="PenTool" size={16} />,
+  signature: <Icon name="PenTool" size={16} />,
+  rating: <Icon name="Star" size={16} />,
 };
 
 // Default configurations
